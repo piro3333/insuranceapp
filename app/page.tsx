@@ -1,0 +1,426 @@
+"use client";
+
+import { useState } from "react";
+
+export default function LandingPage() {
+  const [insurance, setInsurance] = useState("");
+  const [plan, setPlan] = useState("");
+  const [zip, setZip] = useState("");
+  const [question, setQuestion] = useState("");
+  const [showPlanHelp, setShowPlanHelp] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Replace with your flow (e.g., router.push with query params)
+    console.log({ insurance, plan, zip, question });
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Main Content Wrapper */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 lg:pt-12">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+          {/* Left Column - Main Content */}
+          <div className="flex-1 space-y-16 lg:space-y-20">
+            {/* Hero Section */}
+            <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-medium text-blue-700">
+              <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              Clear answers, better coverage
+            </div>
+            <h1 className="mt-6 text-[2.5rem] font-bold leading-[1.1] tracking-tight text-gray-900 sm:text-5xl lg:text-[3.5rem]">
+              Understand your health benefits and find care
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-gray-600">
+              Check coverage for your upcoming visit or service, see in-network options, and understand your benefits all in one place.
+            </p>
+
+            {/* Trust row */}
+            <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-gray-600">
+              <div className="flex items-center gap-2">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-green-50">
+                  <svg className="h-3 w-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <span className="font-medium">HIPAA secure</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-50">
+                  <svg className="h-3 w-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <span className="font-medium">Evidence-based</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-purple-50">
+                  <svg className="h-3 w-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <span className="font-medium">Instant answers</span>
+              </div>
+            </div>
+
+            {/* Preview Chat Bubble */}
+            <div className="mt-10 overflow-hidden rounded-2xl border-2 border-dashed border-blue-200 bg-gradient-to-br from-blue-50/50 to-indigo-50/30 p-5 shadow-sm">
+              <div className="mb-4 flex items-center gap-2">
+                <div className="rounded-lg bg-blue-100 p-1.5">
+                  <svg className="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <p className="text-xs font-bold uppercase tracking-wider text-blue-700">Example conversation</p>
+                  <p className="text-xs text-blue-600">See how it works</p>
+          </div>
+              </div>
+              <div className="space-y-3">
+                {/* User Question */}
+                <div className="flex justify-end">
+                  <div className="max-w-[85%] rounded-2xl rounded-tr-md bg-white px-4 py-3 shadow-sm ring-1 ring-gray-900/5">
+                    <p className="text-sm leading-relaxed text-gray-900">
+                      I want to see a dermatologist for a skin concern. Do I need a referral from my primary care doctor first?
+                    </p>
+                  </div>
+                </div>
+                
+                {/* Assistant Response */}
+                <div className="flex justify-start">
+                  <div className="max-w-full space-y-3">
+                    <div className="rounded-2xl rounded-tl-md bg-gradient-to-br from-blue-600 to-blue-700 px-4 py-3 shadow-sm">
+                      <p className="text-sm leading-relaxed text-white/95">
+                        Good news! With your Blue Options PPO plan, you don't need a referral to see a dermatologist. Here are 3 highly-rated dermatologists near 94105 in your network:
+                      </p>
+                    </div>
+
+                    {/* Provider Cards */}
+                    <div className="space-y-2.5">
+                      {/* Doctor 1 */}
+                      <div className="group rounded-xl border border-gray-200 bg-white p-3.5 shadow-sm transition-all hover:border-blue-300 hover:shadow-md">
+                        <div className="flex items-start gap-3">
+                          {/* Doctor Photo Placeholder */}
+                          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-md">
+                            {/* Image will go here - using gradient placeholder for now */}
+                            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-white">
+                              JV
+                            </div>
+                          </div>
+                          
+                          <div className="min-w-0 flex-1">
+                            <div className="mb-1 flex items-start justify-between gap-2">
+                              <div>
+                                <h4 className="text-sm font-bold text-gray-900">Dr. Jyotsna Vincent</h4>
+                                <p className="text-xs text-gray-600">Dermatology · MD</p>
+                              </div>
+                              <div className="flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5">
+                                <div className="h-1.5 w-1.5 rounded-full bg-green-500"></div>
+                                <span className="text-xs font-medium text-green-700">In-network</span>
+                              </div>
+                            </div>
+                            
+                            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5 fill-amber-400" viewBox="0 0 20 20">
+                                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <span className="font-semibold text-gray-900">5.0</span>
+                                <span>(39)</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>1.2 mi</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span className="font-semibold text-emerald-600">Today 2pm</span>
+                              </div>
+                            </div>
+                            
+                            <div className="mt-2.5 flex items-center gap-2">
+                              <button className="flex-1 rounded-lg border border-blue-600 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100">
+                                See availability
+                              </button>
+                              <button className="rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50">
+                                View profile
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Doctor 2 */}
+                      <div className="group rounded-xl border border-gray-200 bg-white p-3.5 shadow-sm transition-all hover:border-blue-300 hover:shadow-md">
+                        <div className="flex items-start gap-3">
+                          {/* Doctor Photo Placeholder */}
+                          <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-purple-400 to-purple-600 shadow-md">
+                            {/* Image will go here - using gradient placeholder for now */}
+                            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-white">
+                              PT
+                            </div>
+                          </div>
+                          
+                          <div className="min-w-0 flex-1">
+                            <div className="mb-1 flex items-start justify-between gap-2">
+                              <div>
+                                <h4 className="text-sm font-bold text-gray-900">Dr. Pardeep Taunk</h4>
+                                <p className="text-xs text-gray-600">Dermatology · MD</p>
+                              </div>
+                              <div className="flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5">
+                                <div className="h-1.5 w-1.5 rounded-full bg-green-500"></div>
+                                <span className="text-xs font-medium text-green-700">In-network</span>
+                              </div>
+                            </div>
+                            
+                            <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-500">
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5 fill-amber-400" viewBox="0 0 20 20">
+                                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <span className="font-semibold text-gray-900">4.9</span>
+                                <span>(58)</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span>2.8 mi</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Tomorrow 9am</span>
+                              </div>
+                            </div>
+                            
+                            <div className="mt-2.5 flex items-center gap-2">
+                              <button className="flex-1 rounded-lg border border-blue-600 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100">
+                                See availability
+                              </button>
+                              <button className="rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50">
+                                View profile
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* View All Link */}
+                      <button className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-xs font-semibold text-gray-700 transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700">
+                        <span>View all 3 dermatologists</span>
+                        <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                </div>
+              </div>
+
+            {/* How it works */}
+            <div>
+              <div className="text-center">
+                <h2 className="text-3xl font-bold tracking-tight text-gray-900">How it works</h2>
+                <p className="mt-3 text-lg text-gray-600">Simple, conversational, and personalized to you</p>
+              </div>
+              <div className="mt-12 grid gap-8 md:grid-cols-3">
+                <Step
+                  icon={
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                  }
+                  title="Ask in plain English"
+                  desc="Just tell me what you need—like talking to a friend who knows insurance."
+                />
+                <Step
+                  icon={
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  }
+                  title="I check your coverage"
+                  desc="I'll look up your specific plan details, costs, and in-network options."
+                />
+                <Step
+                  icon={
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  }
+                  title="Get your next steps"
+                  desc="Clear answers about what's covered, where to go, and what you'll pay."
+                />
+              </div>
+              </div>
+
+            {/* Example Questions */}
+            <div className="rounded-2xl border border-gray-100 bg-gray-50 p-8">
+              <h3 className="text-center text-sm font-semibold uppercase tracking-wide text-gray-500">Example questions you can ask</h3>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                {[
+                  "Is my specialist visit covered?",
+                  "What's my deductible?",
+                  "Where can I get an MRI nearby?",
+                  "Do I need a referral?",
+                  "What's my copay for urgent care?",
+                  "Is this medication covered?",
+                  "Can I see an out-of-network doctor?",
+                  "What's preventive care?",
+                ].map((s) => (
+                  <a
+                    key={s}
+                    href="#get-started"
+                    className="rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow"
+                  >
+                    {s}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column - Sticky Assistant Card */}
+          <div className="lg:sticky lg:top-20 lg:w-[420px] lg:shrink-0">
+            <div id="get-started" className="rounded-3xl border border-gray-200 bg-white shadow-2xl shadow-gray-900/10">
+            {/* Assistant Header */}
+            <div className="border-b border-gray-100 px-6 py-6 md:px-8 md:py-7">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 shadow-lg shadow-blue-600/25">
+                  <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+            </div>
+                <div className="min-w-0 flex-1 pt-0.5">
+                  <h3 className="text-base font-semibold text-gray-900">InsureSort Assistant</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-600">
+                    I'll check your coverage and show you next steps.
+                  </p>
+                      </div>
+                    </div>
+                  </div>
+
+            <form onSubmit={handleSubmit} className="grid gap-5 p-6 md:p-8">
+              <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+                <div>
+                  <label className="mb-2.5 block text-sm font-semibold text-gray-900">Insurance provider</label>
+                  <select
+                    value={insurance}
+                    onChange={(e) => setInsurance(e.target.value)}
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition-all hover:border-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    required
+                  >
+                    <option value="" disabled>
+                      Select your provider
+                    </option>
+                    <option>Aetna</option>
+                    <option>BlueCross BlueShield</option>
+                    <option>Cigna</option>
+                    <option>UnitedHealthcare</option>
+                    <option>Kaiser Permanente</option>
+                    <option>Medicare</option>
+                    <option>Medicaid</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div className="sm:w-32">
+                  <label className="mb-2.5 block text-sm font-semibold text-gray-900">ZIP code</label>
+                  <input
+                    value={zip}
+                    onChange={(e) => setZip(e.target.value)}
+                    inputMode="numeric"
+                    pattern="\d{5}"
+                    placeholder="94105"
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition-all placeholder:text-gray-400 hover:border-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                    required
+                  />
+                </div>
+                    </div>
+
+                    <div>
+                <label className="mb-2.5 block text-sm font-semibold text-gray-900">What's your plan called?</label>
+                <input
+                  value={plan}
+                  onChange={(e) => setPlan(e.target.value)}
+                  placeholder="e.g., Blue Options PPO, Cigna Open Access Plus"
+                  className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm outline-none transition-all placeholder:text-gray-400 hover:border-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                  required
+                />
+                      </div>
+
+              <div>
+                <div className="mb-2.5 flex items-center justify-between">
+                  <label className="block text-sm font-semibold text-gray-900">What do you want to figure out?</label>
+                  <span className="text-xs font-medium text-gray-500">{question.length}/200</span>
+                </div>
+                <textarea
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value.slice(0, 200))}
+                  rows={3}
+                  placeholder="Is my MRI covered? What's my copay for dermatology? Where can I go in-network?"
+                  className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm leading-relaxed text-gray-900 shadow-sm outline-none transition-all placeholder:text-gray-400 hover:border-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 px-5 py-3.5 text-[15px] font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:shadow-xl hover:shadow-blue-600/30 focus:outline-none focus:ring-4 focus:ring-blue-500/20 active:scale-[0.98]"
+              >
+                Get my answer
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+
+              <div className="flex items-center justify-center gap-2 text-xs font-medium text-gray-500">
+                <span className="inline-flex h-2 w-2 animate-pulse rounded-full bg-green-500" />
+                AI Assistant Ready
+              </div>
+
+            </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer is rendered globally in layout */}
+    </div>
+  );
+}
+
+function Step({
+  icon,
+  title,
+  desc,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}) {
+  return (
+    <div className="group relative">
+      <div className="flex flex-col items-center text-center">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-600/10 transition-all group-hover:scale-110 group-hover:shadow-md">
+          {icon}
+        </div>
+        <h3 className="mt-5 text-lg font-semibold text-gray-900">{title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-gray-600">{desc}</p>
+      </div>
+    </div>
+  );
+}
+
