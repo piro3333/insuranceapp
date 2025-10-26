@@ -44,52 +44,47 @@ export default function LandingPage() {
               AI that simplifies health insurance: check coverage, calculate costs, and find in-network options instantly
             </p>
 
-            {/* Trust row and Hero Image */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-8">
-              <div className="flex flex-wrap items-center gap-5">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 shadow-sm ring-1 ring-emerald-600/10">
-                    <svg className="h-3.5 w-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <span className="text-[0.9375rem] font-bold text-gray-700">HIPAA secure</span>
+            {/* Trust row */}
+            <div className="mt-10 flex flex-wrap items-center gap-5">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-emerald-50 to-emerald-100 shadow-sm ring-1 ring-emerald-600/10">
+                  <svg className="h-3.5 w-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-blue-50 to-blue-100 shadow-sm ring-1 ring-blue-600/10">
-                    <svg className="h-3.5 w-3.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <span className="text-[0.9375rem] font-bold text-gray-700">Evidence-based</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-purple-50 to-purple-100 shadow-sm ring-1 ring-purple-600/10">
-                    <svg className="h-3.5 w-3.5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <span className="text-[0.9375rem] font-bold text-gray-700">Instant answers</span>
-                </div>
+                <span className="text-[0.9375rem] font-bold text-gray-700">HIPAA secure</span>
               </div>
-              
-              {/* Hero Illustration */}
-              <div className="hidden lg:block">
-                <div className="relative">
-                  <Image 
-                    src="/Healthy-Habits--Streamline-Brooklyn.svg" 
-                    alt="Healthcare illustration" 
-                    width={280} 
-                    height={280}
-                    className="w-64 h-64 opacity-90"
-                  />
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-blue-50 to-blue-100 shadow-sm ring-1 ring-blue-600/10">
+                  <svg className="h-3.5 w-3.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
                 </div>
+                <span className="text-[0.9375rem] font-bold text-gray-700">Evidence-based</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br from-purple-50 to-purple-100 shadow-sm ring-1 ring-purple-600/10">
+                  <svg className="h-3.5 w-3.5 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  </svg>
+                </div>
+                <span className="text-[0.9375rem] font-bold text-gray-700">Instant answers</span>
               </div>
             </div>
-          </div>
 
-          {/* Example Conversation */}
-          <div className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
+            {/* Hero Illustration */}
+            <div className="mt-10 flex justify-center">
+              <Image 
+                src="/Healthy-Habits--Streamline-Brooklyn.svg" 
+                alt="Healthcare illustration" 
+                width={320} 
+                height={320}
+                className="w-72 h-72 opacity-90"
+              />
+            </div>
+
+            {/* Preview Chat Bubble */}
+            <div className="mt-10 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
               <div className="mb-5 flex items-center gap-2.5">
                 <div className="rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-2 shadow-sm shadow-blue-200">
                   <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -317,11 +312,11 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+                </div>
+              </div>
 
-          {/* How it works */}
-          <div>
+            {/* How it works */}
+            <div>
               <div className="text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-gray-900">How it works</h2>
                 <p className="mt-3 text-lg text-gray-600">Simple, conversational, and personalized to you</p>
@@ -355,10 +350,10 @@ export default function LandingPage() {
                   desc="Clear information about what's covered, where to go, and what you'll pay."
                 />
               </div>
-          </div>
+              </div>
 
-          {/* Example Questions */}
-          <div>
+            {/* Example Questions */}
+            <div>
               <h3 className="text-center text-sm font-semibold uppercase tracking-wide text-gray-500">Example questions you can ask</h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
@@ -388,11 +383,11 @@ export default function LandingPage() {
                   </a>
                 ))}
               </div>
+            </div>
           </div>
-        </div>
 
-        {/* Right Column - Sticky Assistant Card */}
-        <div className="lg:sticky lg:top-20 lg:w-[420px] lg:shrink-0">
+          {/* Right Column - Sticky Assistant Card */}
+          <div className="lg:sticky lg:top-20 lg:w-[420px] lg:shrink-0">
             <div id="get-started" className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xl shadow-gray-900/5 ring-1 ring-gray-900/[0.03]">
             {/* Assistant Header */}
             <div className="border-b border-gray-100 bg-gradient-to-br from-gray-50/50 to-white px-6 py-6 md:px-8 md:py-7">
@@ -494,12 +489,13 @@ export default function LandingPage() {
               </div>
 
             </form>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Footer is rendered globally in layout */}
     </div>
-    {/* Footer is rendered globally in layout */}
-  </div>
   );
 }
 
