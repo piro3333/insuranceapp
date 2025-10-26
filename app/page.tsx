@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 export default function LandingPage() {
   const [insurance, setInsurance] = useState("");
@@ -109,11 +110,15 @@ export default function LandingPage() {
                       {/* Doctor 1 */}
                       <div className="group transition-all hover:bg-gray-50/50">
                         <div className="flex items-start gap-3.5 p-4">
-                          {/* Doctor Photo Placeholder */}
-                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-blue-600 shadow-md ring-2 ring-blue-100">
-                            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-white">
-                              JV
-                            </div>
+                          {/* Doctor Photo */}
+                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full shadow-md ring-2 ring-blue-100">
+                            <Image 
+                              src="/drbrody.png" 
+                              alt="Dr. Jyotsna Vincent" 
+                              width={64} 
+                              height={64} 
+                              className="h-full w-full object-cover"
+                            />
                           </div>
                           
                           <div className="min-w-0 flex-1">
@@ -193,11 +198,15 @@ export default function LandingPage() {
                       {/* Doctor 2 */}
                       <div className="group transition-all hover:bg-gray-50/50">
                         <div className="flex items-start gap-3.5 p-4">
-                          {/* Doctor Photo Placeholder */}
-                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-purple-500 to-purple-600 shadow-md ring-2 ring-purple-100">
-                            <div className="flex h-full w-full items-center justify-center text-lg font-bold text-white">
-                              PT
-                            </div>
+                          {/* Doctor Photo */}
+                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full shadow-md ring-2 ring-purple-100">
+                            <Image 
+                              src="/dralex.png" 
+                              alt="Dr. Pardeep Taunk" 
+                              width={64} 
+                              height={64} 
+                              className="h-full w-full object-cover"
+                            />
                           </div>
                           
                           <div className="min-w-0 flex-1">
