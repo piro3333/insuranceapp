@@ -86,10 +86,10 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            </div>
+          </div>
 
-            {/* Example Conversation */}
-            <div className="mt-10 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
+          {/* Example Conversation */}
+          <div className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
               <div className="mb-5 flex items-center gap-2.5">
                 <div className="rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-2 shadow-sm shadow-blue-200">
                   <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -317,11 +317,11 @@ export default function LandingPage() {
                   </div>
                 </div>
               </div>
-                </div>
-              </div>
+            </div>
+          </div>
 
-            {/* How it works */}
-            <div>
+          {/* How it works */}
+          <div>
               <div className="text-center">
                 <h2 className="text-3xl font-bold tracking-tight text-gray-900">How it works</h2>
                 <p className="mt-3 text-lg text-gray-600">Simple, conversational, and personalized to you</p>
@@ -355,10 +355,10 @@ export default function LandingPage() {
                   desc="Clear information about what's covered, where to go, and what you'll pay."
                 />
               </div>
-              </div>
+          </div>
 
-            {/* Example Questions */}
-            <div>
+          {/* Example Questions */}
+          <div>
               <h3 className="text-center text-sm font-semibold uppercase tracking-wide text-gray-500">Example questions you can ask</h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
@@ -388,11 +388,11 @@ export default function LandingPage() {
                   </a>
                 ))}
               </div>
-            </div>
           </div>
+        </div>
 
-          {/* Right Column - Sticky Assistant Card */}
-          <div className="lg:sticky lg:top-20 lg:w-[420px] lg:shrink-0">
+        {/* Right Column - Sticky Assistant Card */}
+        <div className="lg:sticky lg:top-20 lg:w-[420px] lg:shrink-0">
             <div id="get-started" className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-xl shadow-gray-900/5 ring-1 ring-gray-900/[0.03]">
             {/* Assistant Header */}
             <div className="border-b border-gray-100 bg-gradient-to-br from-gray-50/50 to-white px-6 py-6 md:px-8 md:py-7">
@@ -495,11 +495,11 @@ export default function LandingPage() {
 
             </form>
             </div>
-          </div>
         </div>
       </div>
+    </div>
 
-      {/* Footer is rendered globally in layout */}
+    {/* Footer is rendered globally in layout */}
     </div>
   );
 }
