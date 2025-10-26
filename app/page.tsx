@@ -342,25 +342,33 @@ export default function LandingPage() {
               </div>
 
             {/* Example Questions */}
-            <div className="rounded-2xl border border-gray-100 bg-gray-50 p-8">
+            <div>
               <h3 className="text-center text-sm font-semibold uppercase tracking-wide text-gray-500">Example questions you can ask</h3>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
-                  "Is my specialist visit covered?",
-                  "What's my deductible?",
-                  "Where can I get an MRI nearby?",
-                  "Do I need a referral?",
-                  "What's my copay for urgent care?",
-                  "Is this medication covered?",
-                  "Can I see an out-of-network doctor?",
-                  "What's preventive care?",
-                ].map((s) => (
+                  { emoji: "🩺", question: "Is my specialist visit covered?", category: "COVERAGE" },
+                  { emoji: "🤧", question: "Stuffy nose and congestion for a few days", category: "COLD SYMPTOMS" },
+                  { emoji: "💊", question: "Is this medication covered by my plan?", category: "PRESCRIPTIONS" },
+                  { emoji: "🏥", question: "Where can I get an MRI nearby?", category: "IMAGING" },
+                  { emoji: "💰", question: "What's my copay for urgent care?", category: "COSTS" },
+                  { emoji: "📋", question: "Do I need a referral to see a specialist?", category: "REFERRALS" },
+                ].map((item, idx) => (
                   <a
-                    key={s}
+                    key={idx}
                     href="#get-started"
-                    className="rounded-full border border-gray-200/80 bg-white px-4 py-2 text-sm font-bold text-gray-700 shadow-sm ring-1 ring-gray-900/[0.03] transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow hover:ring-blue-100/50"
+                    className="group flex items-start gap-3 rounded-xl border border-gray-200/80 bg-white p-4 shadow-sm ring-1 ring-gray-900/[0.03] transition-all hover:border-blue-200 hover:bg-blue-50/30 hover:shadow hover:ring-blue-100/50"
                   >
-                    {s}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center text-2xl">
+                      {item.emoji}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium leading-snug text-gray-900 group-hover:text-blue-900">
+                        {item.question}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500 group-hover:text-blue-600">
+                        {item.category}
+                      </p>
+                    </div>
                   </a>
                 ))}
               </div>
