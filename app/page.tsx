@@ -381,10 +381,14 @@ export default function LandingPage() {
             {/* Assistant Header */}
             <div className="border-b border-gray-100 bg-gradient-to-br from-gray-50/50 to-white px-6 py-6 md:px-8 md:py-7">
               <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 shadow-md shadow-blue-200">
-                  <svg className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                  </svg>
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-2 shadow-md shadow-blue-200">
+                  <Image 
+                    src="/Ai-Robot-Medical--Streamline-Freehand.svg" 
+                    alt="AI Assistant" 
+                    width={28} 
+                    height={28}
+                    className="h-full w-full"
+                  />
             </div>
                 <div className="min-w-0 flex-1 pt-0.5">
                   <h3 className="text-base font-bold tracking-tight text-gray-900">OpenScope Assistant</h3>
