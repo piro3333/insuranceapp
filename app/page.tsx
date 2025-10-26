@@ -494,13 +494,12 @@ export default function LandingPage() {
               </div>
 
             </form>
-            </div>
+          </div>
         </div>
       </div>
     </div>
-
     {/* Footer is rendered globally in layout */}
-    </div>
+  </div>
   );
 }
 
