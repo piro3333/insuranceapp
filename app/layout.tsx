@@ -64,7 +64,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-P6KCHJS3');`}
         </Script>
       </head>
-      <body className="min-h-screen bg-white">
+      <body className="min-h-screen bg-[#FDFDF8]">
         <Providers>
           <Header />
           <main>{children}</main>
