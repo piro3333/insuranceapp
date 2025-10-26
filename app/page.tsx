@@ -157,26 +157,31 @@ export default function LandingPage() {
                             </div>
                             
                             {/* Mini Calendar - Available Appointments */}
-                            <div className="mt-3 flex gap-1.5">
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-gray-200 bg-white px-2 py-2">
-                                <div className="text-[10px] font-bold uppercase text-gray-500">Mon</div>
-                                <div className="text-xs font-semibold text-gray-700">Oct 27</div>
-                                <div className="mt-1 text-[10px] font-medium text-gray-400">No appts</div>
+                            <div className="mt-2.5 flex gap-1">
+                              <div className="flex flex-1 flex-col items-center rounded border border-gray-200 bg-white px-1 py-1.5">
+                                <div className="text-[9px] font-bold uppercase text-gray-500">Mon</div>
+                                <div className="text-[11px] font-semibold text-gray-700">Oct 27</div>
+                                <div className="mt-0.5 text-[9px] font-medium text-gray-400">No</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-blue-500 bg-blue-500 px-2 py-2 shadow-sm">
-                                <div className="text-[10px] font-bold uppercase text-white/80">Tue</div>
-                                <div className="text-xs font-semibold text-white">Oct 28</div>
-                                <div className="mt-1 text-[10px] font-bold text-white">4 appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-500 bg-blue-500 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Tue</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 28</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">4</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-blue-500 bg-blue-500 px-2 py-2 shadow-sm">
-                                <div className="text-[10px] font-bold uppercase text-white/80">Wed</div>
-                                <div className="text-xs font-semibold text-white">Oct 29</div>
-                                <div className="mt-1 text-[10px] font-bold text-white">6 appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-500 bg-blue-500 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Wed</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 29</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">6</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-gray-200 bg-white px-2 py-2">
-                                <div className="text-[10px] font-bold uppercase text-gray-500">Thu</div>
-                                <div className="text-xs font-semibold text-gray-700">Oct 30</div>
-                                <div className="mt-1 text-[10px] font-medium text-gray-400">No appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-gray-200 bg-white px-1 py-1.5">
+                                <div className="text-[9px] font-bold uppercase text-gray-500">Thu</div>
+                                <div className="text-[11px] font-semibold text-gray-700">Oct 30</div>
+                                <div className="mt-0.5 text-[9px] font-medium text-gray-400">No</div>
+                              </div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-400 bg-blue-400 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Fri</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 31</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">2</div>
                               </div>
                             </div>
                             
@@ -245,26 +250,31 @@ export default function LandingPage() {
                             </div>
                             
                             {/* Mini Calendar - Available Appointments */}
-                            <div className="mt-3 flex gap-1.5">
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-gray-200 bg-white px-2 py-2">
-                                <div className="text-[10px] font-bold uppercase text-gray-500">Tue</div>
-                                <div className="text-xs font-semibold text-gray-700">Oct 28</div>
-                                <div className="mt-1 text-[10px] font-medium text-gray-400">No appts</div>
+                            <div className="mt-2.5 flex gap-1">
+                              <div className="flex flex-1 flex-col items-center rounded border border-gray-200 bg-white px-1 py-1.5">
+                                <div className="text-[9px] font-bold uppercase text-gray-500">Tue</div>
+                                <div className="text-[11px] font-semibold text-gray-700">Oct 28</div>
+                                <div className="mt-0.5 text-[9px] font-medium text-gray-400">No</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-blue-500 bg-blue-500 px-2 py-2 shadow-sm">
-                                <div className="text-[10px] font-bold uppercase text-white/80">Wed</div>
-                                <div className="text-xs font-semibold text-white">Oct 29</div>
-                                <div className="mt-1 text-[10px] font-bold text-white">5 appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-500 bg-blue-500 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Wed</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 29</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">5</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-blue-500 bg-blue-500 px-2 py-2 shadow-sm">
-                                <div className="text-[10px] font-bold uppercase text-white/80">Thu</div>
-                                <div className="text-xs font-semibold text-white">Oct 30</div>
-                                <div className="mt-1 text-[10px] font-bold text-white">3 appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-500 bg-blue-500 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Thu</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 30</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">3</div>
                               </div>
-                              <div className="flex flex-1 flex-col items-center rounded-lg border border-blue-500 bg-blue-500 px-2 py-2 shadow-sm">
-                                <div className="text-[10px] font-bold uppercase text-white/80">Fri</div>
-                                <div className="text-xs font-semibold text-white">Oct 31</div>
-                                <div className="mt-1 text-[10px] font-bold text-white">7 appts</div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-blue-500 bg-blue-500 px-1 py-1.5 shadow-sm">
+                                <div className="text-[9px] font-bold uppercase text-white/80">Fri</div>
+                                <div className="text-[11px] font-semibold text-white">Oct 31</div>
+                                <div className="mt-0.5 text-[9px] font-bold text-white">7</div>
+                              </div>
+                              <div className="flex flex-1 flex-col items-center rounded border border-gray-200 bg-white px-1 py-1.5">
+                                <div className="text-[9px] font-bold uppercase text-gray-500">Sat</div>
+                                <div className="text-[11px] font-semibold text-gray-700">Nov 1</div>
+                                <div className="mt-0.5 text-[9px] font-medium text-gray-400">No</div>
                               </div>
                             </div>
                             
