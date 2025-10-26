@@ -381,13 +381,13 @@ export default function LandingPage() {
             {/* Assistant Header */}
             <div className="border-b border-gray-100 bg-gradient-to-br from-gray-50/50 to-white px-6 py-6 md:px-8 md:py-7">
               <div className="flex items-start gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-2 shadow-md shadow-blue-200">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center">
                   <Image 
                     src="/Ai-Robot-Medical--Streamline-Freehand.svg" 
                     alt="AI Assistant" 
-                    width={28} 
-                    height={28}
-                    className="h-full w-full"
+                    width={44} 
+                    height={44}
+                    className="h-11 w-11"
                   />
             </div>
                 <div className="min-w-0 flex-1 pt-0.5">
