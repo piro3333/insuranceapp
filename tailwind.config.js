@@ -31,6 +31,18 @@ module.exports = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        blue: {
+          50: '#EFF8FF',
+          100: '#DBEEFE',
+          200: '#BFE3FD',
+          300: '#93D2FC',
+          400: '#68A9F8',
+          500: '#3B82F6',
+          600: '#2563EB',
+          700: '#1D4ED8',
+          800: '#1E40AF',
+          900: '#1E3A8A',
+        },
       },
       keyframes: {
         'shake-x': {
