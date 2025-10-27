@@ -309,13 +309,18 @@ export default function LandingPage() {
                       </div>
                     </div>
 
-                    {/* View All Link */}
-                    <button className="group flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-200/80 bg-white px-4 py-3 text-xs font-bold text-gray-700 shadow-sm ring-1 ring-gray-900/[0.03] transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 hover:shadow hover:ring-blue-100/50">
-                      <span>View all 3 dermatologists</span>
-                      <svg className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                    {/* Mock Follow-up Input */}
+                    <div className="relative flex w-full items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 shadow-sm ring-1 ring-gray-900/[0.03]">
+                      <input 
+                        type="text" 
+                        placeholder="Ask a follow-up question..."
+                        className="flex-1 text-sm text-gray-600 placeholder:text-gray-400 bg-transparent outline-none pointer-events-none"
+                        disabled
+                      />
+                      <svg className="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                       </svg>
-                    </button>
+                    </div>
                   </div>
                 </div>
               </div>
