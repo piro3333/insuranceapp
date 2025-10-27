@@ -92,9 +92,10 @@ export default function LandingPage() {
             </div>
 
             {/* Preview Chat Bubble */}
-            <div className="mt-10">
-              <h2 className="mb-6 text-center text-3xl font-bold tracking-tight text-gray-900">See how it works!</h2>
-              <div className="overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
+            <div className="mt-10 overflow-hidden rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/40 via-white to-indigo-50/30 p-6 shadow-sm ring-1 ring-blue-100/50">
+              <div className="mb-5">
+                <p className="text-sm font-bold tracking-tight text-gray-900">See how it works!</p>
+              </div>
               <div className="space-y-4">
                 {/* User Question */}
                 <div className="flex justify-end">
