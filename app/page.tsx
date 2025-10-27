@@ -58,25 +58,34 @@ export default function LandingPage() {
               </div>
 
               {/* Steps - Right Side */}
-              <div className="flex-1 space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600"></div>
-                  <div className="flex-1">
-                    <p className="text-base font-medium text-gray-900">Ask in plain language</p>
+              <div className="flex-1 space-y-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-sm font-bold text-white shadow-md shadow-blue-600/25">
+                    1
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">Ask in plain language</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Natural questions, instant understanding</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600"></div>
-                  <div className="flex-1">
-                    <p className="text-base font-medium text-gray-900">AI checks your coverage</p>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-sm font-bold text-white shadow-md shadow-blue-600/25">
+                    2
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">AI checks your coverage</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Instantly verifies plan details & costs</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600"></div>
-                  <div className="flex-1">
-                    <p className="text-base font-medium text-gray-900">Get your answer and next steps</p>
+                <div className="flex items-start gap-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-sm font-bold text-white shadow-md shadow-blue-600/25">
+                    3
+                  </div>
+                  <div className="flex-1 pt-1">
+                    <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">Get your answer and next steps</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Clear guidance on where to go & what to pay</p>
                   </div>
                 </div>
               </div>
