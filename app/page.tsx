@@ -45,7 +45,7 @@ export default function LandingPage() {
             </p>
 
             {/* Hero Section - Image and Steps */}
-            <div className="mt-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div className="mt-6 flex flex-col md:flex-row items-center gap-8 md:gap-12">
               {/* Hero Illustration - Left Side */}
               <div className="flex-1 flex justify-center md:justify-start">
                 <Image 
