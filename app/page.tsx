@@ -26,9 +26,13 @@ export default function LandingPage() {
             {/* Hero Section */}
             <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-50 to-blue-100/80 px-4 py-2 shadow-sm ring-1 ring-blue-400/20">
-              <svg className="h-3.5 w-3.5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
+              <Image 
+                src="/Conversation-Question-Text-3--Streamline-Freehand.svg"
+                alt="Conversation icon"
+                width={14}
+                height={14}
+                className="h-3.5 w-3.5"
+              />
               <span className="text-xs font-bold text-blue-600">Clear answers, better coverage</span>
             </div>
             <h1 className="mt-7 text-[2.75rem] font-bold leading-[1.05] tracking-[-0.02em] text-gray-900 sm:text-5xl lg:text-[3.75rem]">
