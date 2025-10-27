@@ -101,8 +101,7 @@ export default function LandingPage() {
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-bold tracking-tight text-gray-900">Example conversation</p>
-                  <p className="text-xs text-gray-600">See how it works in action</p>
+                  <p className="text-sm font-bold tracking-tight text-gray-900">See how it works!</p>
           </div>
               </div>
               <div className="space-y-4">
