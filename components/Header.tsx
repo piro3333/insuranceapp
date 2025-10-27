@@ -7,7 +7,8 @@ export default function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/osicontransparent.png" alt="Osicon Logo" width={120} height={40} className="h-10 w-auto" />
+            <Image src="/Add-Circle-Bold--Streamline-Freehand.svg" alt="OpenScope Logo" width={40} height={40} className="h-10 w-10" />
+            <span className="text-xl font-bold text-gray-900">OpenScope</span>
           </Link>
 
           <nav className="hidden gap-8 md:flex">

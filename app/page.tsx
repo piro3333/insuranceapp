@@ -27,8 +27,8 @@ export default function LandingPage() {
             <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-50 to-blue-100/80 px-4 py-2 shadow-sm ring-1 ring-blue-400/20">
               <Image 
-                src="/Conversation-Question-Text-3--Streamline-Freehand.svg"
-                alt="Conversation icon"
+                src="/Add-Circle-Bold--Streamline-Freehand.svg"
+                alt="Add circle icon"
                 width={14}
                 height={14}
                 className="h-3.5 w-3.5"
@@ -45,7 +45,7 @@ export default function LandingPage() {
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-[1.125rem] leading-[1.7] text-gray-600">
-              AI that simplifies health insurance: check coverage, calculate costs, and find in-network options instantly
+              AI that simplifies health insurance: check coverage, estimate costs, and find in-network options instantly
             </p>
 
             {/* Hero Section - Image and Steps */}
@@ -64,8 +64,14 @@ export default function LandingPage() {
               {/* Steps - Right Side */}
               <div className="flex-1 space-y-5">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-300 via-blue-400 to-blue-500 text-sm font-bold text-white shadow-md shadow-blue-400/25">
-                    1
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+                    <Image 
+                      src="/Conversation-Question-Text-3--Streamline-Freehand.svg"
+                      alt="Conversation icon"
+                      width={36}
+                      height={36}
+                      className="h-9 w-9"
+                    />
                   </div>
                   <div className="flex-1 pt-1">
                     <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">Ask in plain language</h3>
@@ -74,8 +80,14 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-300 via-blue-400 to-blue-500 text-sm font-bold text-white shadow-md shadow-blue-400/25">
-                    2
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+                    <Image 
+                      src="/Cloud-Search--Streamline-Freehand.svg"
+                      alt="Cloud search icon"
+                      width={36}
+                      height={36}
+                      className="h-9 w-9"
+                    />
                   </div>
                   <div className="flex-1 pt-1">
                     <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">AI checks your coverage</h3>
@@ -84,8 +96,14 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-300 via-blue-400 to-blue-500 text-sm font-bold text-white shadow-md shadow-blue-400/25">
-                    3
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center">
+                    <Image 
+                      src="/Customer-Action-Checklist--Streamline-Freehand 2.svg"
+                      alt="Checklist icon"
+                      width={36}
+                      height={36}
+                      className="h-9 w-9"
+                    />
                   </div>
                   <div className="flex-1 pt-1">
                     <h3 className="text-[1.0625rem] font-bold tracking-tight text-gray-900">Get your answer and next steps</h3>
@@ -457,7 +475,7 @@ export default function LandingPage() {
                     </div>
 
                     <div>
-                <label className="mb-2.5 block text-sm font-bold text-gray-900">What's your plan called?</label>
+                <label className="mb-2.5 block text-sm font-bold text-gray-900">Plan</label>
                 <input
                   value={plan}
                   onChange={(e) => setPlan(e.target.value)}
@@ -469,7 +487,7 @@ export default function LandingPage() {
 
               <div>
                 <div className="mb-2.5 flex items-center justify-between">
-                  <label className="block text-sm font-bold text-gray-900">What do you want to figure out?</label>
+                  <label className="block text-sm font-bold text-gray-900">How can we help?</label>
                   <span className="text-xs font-bold text-gray-500">{question.length}/200</span>
                 </div>
                 <textarea
