@@ -44,15 +44,57 @@ export default function LandingPage() {
               AI that simplifies health insurance: check coverage, calculate costs, and find in-network options instantly
             </p>
 
-            {/* Hero Illustration */}
-            <div className="mt-10 flex justify-center">
-              <Image 
-                src="/Healthy-Habits--Streamline-Brooklyn.svg" 
-                alt="Healthcare illustration" 
-                width={384} 
-                height={384}
-                className="w-[22rem] h-[22rem] opacity-90"
-              />
+            {/* Hero Section - Image and Steps */}
+            <div className="mt-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              {/* Hero Illustration - Left Side */}
+              <div className="flex-1 flex justify-center md:justify-start">
+                <Image 
+                  src="/Healthy-Habits--Streamline-Brooklyn.svg" 
+                  alt="Healthcare illustration" 
+                  width={384} 
+                  height={384}
+                  className="w-[22rem] h-[22rem] opacity-90"
+                />
+              </div>
+
+              {/* Steps - Right Side */}
+              <div className="flex-1 space-y-6">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-600/10">
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900">Ask in plain language</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Type your question naturally—like talking to someone who understands insurance.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-600/10">
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900">AI checks your coverage</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Instantly looks up your specific plan details, costs, and in-network options.</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-600/10">
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-gray-900">Get your answer and next steps</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">Clear information about what's covered, where to go, and what you'll pay.</p>
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Preview Chat Bubble */}
