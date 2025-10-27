@@ -25,11 +25,11 @@ export default function LandingPage() {
           <div className="flex-1 space-y-16 lg:space-y-20">
             {/* Hero Section */}
             <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-50 to-blue-100/80 px-4 py-2 shadow-sm ring-1 ring-blue-600/10">
-              <svg className="h-3.5 w-3.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-50 to-blue-100/80 px-4 py-2 shadow-sm ring-1 ring-blue-400/20">
+              <svg className="h-3.5 w-3.5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              <span className="text-xs font-bold text-blue-700">Clear answers, better coverage</span>
+              <span className="text-xs font-bold text-blue-600">Clear answers, better coverage</span>
             </div>
             <h1 className="mt-7 text-[2.75rem] font-bold leading-[1.05] tracking-[-0.02em] text-gray-900 sm:text-5xl lg:text-[3.75rem]">
               <span className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
@@ -117,7 +117,7 @@ export default function LandingPage() {
                 {/* Assistant Response */}
                 <div className="flex justify-start">
                   <div className="max-w-full space-y-2.5">
-                    <div className="rounded-2xl rounded-tl-sm bg-gradient-to-br from-blue-600/50 to-blue-700/50 px-4 py-3.5 shadow-md shadow-blue-600/10">
+                    <div className="rounded-2xl rounded-tl-sm bg-gradient-to-br from-blue-400/50 to-blue-500/50 px-4 py-3.5 shadow-md shadow-blue-400/10">
                       <p className="text-sm font-medium leading-relaxed text-blue-900">
                         Good news! With your Blue Options PPO plan, you don't need a referral to see a dermatologist. Here are 3 highly-rated dermatologists near 94105 in your network:
                       </p>
@@ -204,7 +204,7 @@ export default function LandingPage() {
                             </div>
                             
                             <div className="mt-3 flex items-center gap-2">
-                              <button className="flex-1 rounded-lg border border-blue-600/80 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 shadow-sm transition-all hover:border-blue-600 hover:bg-blue-100 hover:shadow">
+                              <button className="flex-1 rounded-lg border border-blue-400/80 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 shadow-sm transition-all hover:border-blue-400 hover:bg-blue-100 hover:shadow">
                                 See availability
                               </button>
                               <button className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:shadow">
@@ -297,7 +297,7 @@ export default function LandingPage() {
                             </div>
                             
                             <div className="mt-3 flex items-center gap-2">
-                              <button className="flex-1 rounded-lg border border-blue-600/80 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 shadow-sm transition-all hover:border-blue-600 hover:bg-blue-100 hover:shadow">
+                              <button className="flex-1 rounded-lg border border-blue-400/80 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-600 shadow-sm transition-all hover:border-blue-400 hover:bg-blue-100 hover:shadow">
                                 See availability
                               </button>
                               <button className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:shadow">
@@ -388,7 +388,7 @@ export default function LandingPage() {
                       <p className="text-sm font-medium leading-snug text-gray-900 group-hover:text-blue-900">
                         {item.question}
                       </p>
-                      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500 group-hover:text-blue-600">
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gray-500 group-hover:text-blue-500">
                         {item.category}
                       </p>
                     </div>
@@ -487,7 +487,7 @@ export default function LandingPage() {
 
               <button
                 type="submit"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-blue-600 to-blue-700 px-5 py-3.5 text-[15px] font-bold text-white shadow-md shadow-blue-600/20 ring-1 ring-blue-600/10 transition-all hover:shadow-lg hover:shadow-blue-600/30 focus:outline-none focus:ring-2 focus:ring-blue-500/30 active:scale-[0.98]"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-blue-400 to-blue-500 px-5 py-3.5 text-[15px] font-bold text-white shadow-md shadow-blue-400/20 ring-1 ring-blue-400/10 transition-all hover:shadow-lg hover:shadow-blue-400/30 focus:outline-none focus:ring-2 focus:ring-blue-400/30 active:scale-[0.98]"
               >
                 Get my answer
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -523,7 +523,7 @@ function Step({
   return (
     <div className="group relative">
       <div className="flex flex-col items-center text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-600 shadow-sm ring-1 ring-blue-600/10 transition-all group-hover:scale-110 group-hover:shadow-md">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 text-blue-400 shadow-sm ring-1 ring-blue-400/20 transition-all group-hover:scale-110 group-hover:shadow-md">
           {icon}
         </div>
         <h3 className="mt-5 text-lg font-semibold text-gray-900">{title}</h3>
