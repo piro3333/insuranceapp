@@ -1,4 +1,5 @@
 import { app, HttpRequest, HttpResponseInit, InvocationContext } from "@azure/functions";
+import { getAcsCallbackUrl, getCallAutomationClient } from "../acs/callAutomation";
 
 type EventGridEventLike = {
   eventType?: unknown;
@@ -56,7 +57,59 @@ export async function acsIncomingCall(request: HttpRequest, context: InvocationC
     return { status: 200, jsonBody: { validationResponse: validationCode } };
   }
 
-  // For non-validation events, just acknowledge receipt.
+  const incomingCallEvent = events.find((e) => {
+    const t = getEventType(e) ?? "";
+    // Most commonly: "Microsoft.Communication.IncomingCall"
+    return /IncomingCall/i.test(t);
+  });
+
+  if (!incomingCallEvent) {
+    // For non-validation events, just acknowledge receipt.
+    return { status: 200, jsonBody: { ok: true } };
+  }
+
+  const eventType = getEventType(incomingCallEvent) ?? "unknown";
+  const data: any = incomingCallEvent.data as any;
+  const incomingCallContext = typeof data?.incomingCallContext === "string" ? data.incomingCallContext : null;
+  const correlationId = typeof data?.correlationId === "string" ? data.correlationId : null;
+  const fromKind = typeof data?.from?.kind === "string" ? data.from.kind : null;
+  const fromRawId = typeof data?.from?.rawId === "string" ? data.from.rawId : null;
+  const toRawId = typeof data?.to?.rawId === "string" ? data.to.rawId : null;
+
+  context.info(
+    `[acs/incoming-call] received eventType=${eventType} hasIncomingCallContext=${Boolean(
+      incomingCallContext
+    )} correlationId=${correlationId ?? "n/a"} fromKind=${fromKind ?? "n/a"} from=${fromRawId ?? "n/a"} to=${
+      toRawId ?? "n/a"
+    }`
+  );
+
+  if (!incomingCallContext) {
+    // We can't answer without incomingCallContext. Ack to avoid Event Grid retry storms, but log for debugging.
+    context.warn("[acs/incoming-call] IncomingCall missing data.incomingCallContext; cannot answer.");
+    return { status: 200, jsonBody: { ok: true } };
+  }
+
+  try {
+    const callAutomationClient = getCallAutomationClient();
+    const callbackUrl = getAcsCallbackUrl(request);
+    context.info(
+      `[acs/incoming-call] answering with callbackUrl=${callbackUrl} baseUrlEnvSet=${Boolean(
+        process.env.VOICE_ORCHESTRATOR_BASE_URL ?? process.env.CALLBACK_BASE_URL
+      )}`
+    );
+
+    const answerResult: any = await callAutomationClient.answerCall(incomingCallContext, callbackUrl);
+    const callConnectionId = answerResult?.callConnectionProperties?.callConnectionId ?? "unknown";
+
+    context.info(`[acs/incoming-call] answered callConnectionId=${callConnectionId}`);
+  } catch (err: any) {
+    context.error(`[acs/incoming-call] failed to answer call: ${err?.message ?? err}`);
+    // Returning 500 makes Event Grid retry; that's OK for transient failures.
+    return { status: 500, jsonBody: { error: "Failed to answer call." } };
+  }
+
+  // Respond fast to Event Grid.
   return { status: 200, jsonBody: { ok: true } };
 }
 
