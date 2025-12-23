@@ -1,3 +1,6 @@
 node_modules
 .next
 .env.local
+apps/voice-orchestrator/local.settings.json
+out.mp3
+apps/voice-orchestrator/dist
