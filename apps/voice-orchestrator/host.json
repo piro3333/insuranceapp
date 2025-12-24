@@ -6,22 +6,21 @@
   },
   "logging": {
     "logLevel": {
-      "default": "Warning",
-      "Host.Results": "Error",
-      "Function": "Warning",
+      "default": "Information",
+      "Host.Results": "Information",
+      "Function": "Information",
       "Host.Aggregator": "None"
     },
     "applicationInsights": {
       "samplingSettings": {
-        "isEnabled": true,
-        "maxTelemetryItemsPerSecond": 5
+        "isEnabled": false
       },
       "httpAutoCollectionOptions": {
         "enableHttpTriggerExtendedInfoCollection": false,
         "enableW3CDistributedTracing": false,
         "enableResponseHeaderInjection": false
       },
-      "enableLiveMetrics": false,
+      "enableLiveMetrics": true,
       "enableDependencyTracking": false,
       "enablePerformanceCountersCollection": false
     }
