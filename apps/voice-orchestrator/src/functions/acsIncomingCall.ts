@@ -72,16 +72,12 @@ export async function acsIncomingCall(request: HttpRequest, context: InvocationC
   const data: any = incomingCallEvent.data as any;
   const incomingCallContext = typeof data?.incomingCallContext === "string" ? data.incomingCallContext : null;
   const correlationId = typeof data?.correlationId === "string" ? data.correlationId : null;
-  const fromKind = typeof data?.from?.kind === "string" ? data.from.kind : null;
-  const fromRawId = typeof data?.from?.rawId === "string" ? data.from.rawId : null;
-  const toRawId = typeof data?.to?.rawId === "string" ? data.to.rawId : null;
+  // NOTE: fromRawId/toRawId contain phone numbers - intentionally NOT extracted or logged (HIPAA)
 
   context.info(
     `[acs/incoming-call] received eventType=${eventType} hasIncomingCallContext=${Boolean(
       incomingCallContext
-    )} correlationId=${correlationId ?? "n/a"} fromKind=${fromKind ?? "n/a"} from=${fromRawId ?? "n/a"} to=${
-      toRawId ?? "n/a"
-    }`
+    )} correlationId=${correlationId ?? "n/a"}`
   );
 
   if (!incomingCallContext) {
@@ -93,13 +89,60 @@ export async function acsIncomingCall(request: HttpRequest, context: InvocationC
   try {
     const callAutomationClient = getCallAutomationClient();
     const callbackUrl = getAcsCallbackUrl(request);
-    context.info(
-      `[acs/incoming-call] answering with callbackUrl=${callbackUrl} baseUrlEnvSet=${Boolean(
-        process.env.VOICE_ORCHESTRATOR_BASE_URL ?? process.env.CALLBACK_BASE_URL
-      )}`
-    );
+    
+    // Configure Cognitive Services endpoint for speech recognition
+    // IMPORTANT: This must be a Multi-service Azure AI Services resource endpoint
+    // Format: https://{your-resource-name}.cognitiveservices.azure.com
+    // NOT the regional endpoint like: https://{region}.api.cognitive.microsoft.com
+    //
+    // Additionally, the ACS resource must have:
+    // 1. System-assigned managed identity ENABLED
+    // 2. "Cognitive Services User" role assigned on the AI Services resource
+    const cognitiveServicesEndpointEnv = process.env.COGNITIVE_SERVICES_ENDPOINT;
+    let answerOptions: any = undefined;
+    
+    let cognitiveServicesEndpoint: string | undefined = undefined;
+    
+    if (cognitiveServicesEndpointEnv) {
+      // Use full endpoint URL if provided
+      cognitiveServicesEndpoint = cognitiveServicesEndpointEnv.trim().replace(/\/+$/, "");
+      if (!cognitiveServicesEndpoint.startsWith("http")) {
+        cognitiveServicesEndpoint = `https://${cognitiveServicesEndpoint}`;
+      }
+      
+      // Validate endpoint format - warn if using regional endpoint instead of resource endpoint
+      if (cognitiveServicesEndpoint.includes(".api.cognitive.microsoft.com")) {
+        context.warn(
+          `[acs/incoming-call] WARNING: You are using a regional endpoint (${cognitiveServicesEndpoint}). ` +
+          `ACS Call Automation requires a resource-specific endpoint in format: https://{resource-name}.cognitiveservices.azure.com. ` +
+          `Please update COGNITIVE_SERVICES_ENDPOINT to your Azure AI Services resource endpoint.`
+        );
+      }
+      
+      context.info(`[acs/incoming-call] using COGNITIVE_SERVICES_ENDPOINT=${cognitiveServicesEndpoint}`);
+    } else {
+      context.error(
+        `[acs/incoming-call] COGNITIVE_SERVICES_ENDPOINT is not set! Speech recognition will fail. ` +
+        `Set it to your Azure AI Services multi-service resource endpoint: https://{resource-name}.cognitiveservices.azure.com`
+      );
+    }
+    
+    if (cognitiveServicesEndpoint) {
+      answerOptions = {
+        callIntelligenceOptions: {
+          cognitiveServicesEndpoint: cognitiveServicesEndpoint,
+        },
+      };
+      context.info(
+        `[acs/incoming-call] answering with Cognitive Services endpoint=${cognitiveServicesEndpoint} callbackUrl=${callbackUrl} hasAnswerOptions=${Boolean(answerOptions)} answerOptions=${JSON.stringify(answerOptions)}`
+      );
+    } else {
+      context.error(
+        `[acs/incoming-call] Cannot configure Cognitive Services - speech recognition will not work! callbackUrl=${callbackUrl}`
+      );
+    }
 
-    const answerResult: any = await callAutomationClient.answerCall(incomingCallContext, callbackUrl);
+    const answerResult: any = await callAutomationClient.answerCall(incomingCallContext, callbackUrl, answerOptions);
     const callConnectionId = answerResult?.callConnectionProperties?.callConnectionId ?? "unknown";
 
     context.info(`[acs/incoming-call] answered callConnectionId=${callConnectionId}`);
