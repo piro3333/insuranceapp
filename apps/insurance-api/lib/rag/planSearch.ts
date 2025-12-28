@@ -329,7 +329,37 @@ export function fuzzyMatchPlan(stateCode: string, query: string): PlanMapping | 
     if (normalizedQuery.includes("medicare") && plan.category === "medicare") score += 10;
     if (normalizedQuery.includes("chip") && plan.category === "chip") score += 10;
     if (normalizedQuery.includes("marketplace") && plan.category === "marketplace") score += 10;
+    if (normalizedQuery.includes("aca") && plan.category === "marketplace") score += 10;
     if (normalizedQuery.includes("employer") && plan.category === "employer") score += 10;
+
+    // Metal tier matching for ACA plans - default to Silver (benchmark) if no tier specified
+    const hasBronze = normalizedQuery.includes("bronze");
+    const hasSilver = normalizedQuery.includes("silver");
+    const hasGold = normalizedQuery.includes("gold");
+    const hasHsa = normalizedQuery.includes("hsa");
+    const hasMetalTier = hasBronze || hasSilver || hasGold || hasHsa;
+
+    if (plan.category === "marketplace") {
+      if (hasBronze && labelLower.includes("bronze")) score += 20;
+      else if (hasSilver && labelLower.includes("silver")) score += 20;
+      else if (hasGold && labelLower.includes("gold")) score += 20;
+      else if (hasHsa && labelLower.includes("hsa")) score += 20;
+      // Default to Silver if no metal tier specified (Silver is benchmark plan)
+      else if (!hasMetalTier && labelLower.includes("silver")) score += 5;
+    }
+
+    // Specific insurer matching
+    if (normalizedQuery.includes("highmark") && labelLower.includes("highmark")) score += 15;
+    if (normalizedQuery.includes("caresource") && labelLower.includes("caresource")) score += 15;
+    if (normalizedQuery.includes("aetna") && labelLower.includes("aetna")) score += 15;
+    if (normalizedQuery.includes("wellpoint") && labelLower.includes("wellpoint")) score += 15;
+    if (normalizedQuery.includes("humana") && labelLower.includes("humana")) score += 15;
+    if (normalizedQuery.includes("uhc") && labelLower.includes("unitedhealthcare")) score += 15;
+    if (normalizedQuery.includes("united") && labelLower.includes("unitedhealthcare")) score += 15;
+    if (normalizedQuery.includes("cigna") && labelLower.includes("cigna")) score += 15;
+    if (normalizedQuery.includes("tricare") && labelLower.includes("tricare")) score += 15;
+    if (normalizedQuery.includes("peak") && labelLower.includes("peak")) score += 15;
+    if ((normalizedQuery.includes("health plan") || normalizedQuery.includes("thp")) && labelLower.includes("the health plan")) score += 15;
 
     if (score > bestScore) {
       bestScore = score;
@@ -383,6 +413,40 @@ function getSearchClient(): SearchClient<any> {
   return searchClient;
 }
 
+// Drug-related keywords that should boost formulary docs
+const DRUG_KEYWORDS = [
+  "drug", "medication", "prescription", "rx", "medicine", "pharmacy", "formulary",
+  "tier", "copay", "covered", "generic", "brand", "preferred", "non-preferred",
+  "prior auth", "step therapy", "quantity limit", "ozempic", "wegovy", "adderall",
+  "vyvanse", "insulin", "amoxicillin", "antibiotic",
+];
+
+/**
+ * Detect if a query is about drugs/medications
+ */
+function isDrugRelatedQuery(query: string): boolean {
+  const q = query.toLowerCase();
+  return DRUG_KEYWORDS.some((kw) => q.includes(kw));
+}
+
+/**
+ * Get drug formulary plan IDs for a given plan category
+ */
+function getDrugFormularyPlanIds(category: string, stateCode: string): string[] {
+  const prefix = stateCode.toUpperCase();
+  switch (category) {
+    case "peia":
+      return [`${prefix}_REF_PEIA_DRUG`];
+    case "medicaid":
+    case "chip":
+      return [`${prefix}_MEDICAID_PDL`, `${prefix}_REF_MED_COST`];
+    case "marketplace":
+      return [`${prefix}_REF_HIGH_DRUG`, `${prefix}_REF_CS_DRUG`];
+    default:
+      return [];
+  }
+}
+
 /**
  * Search for relevant chunks within a specific plan
  * 
@@ -418,6 +482,17 @@ export async function searchPlan(
     planIdsToSearch.push(...plan.relatedPlanIds);
   }
 
+  // If query is about drugs, ensure we include drug formulary docs
+  const isDrugQuery = isDrugRelatedQuery(query);
+  if (isDrugQuery) {
+    const drugFormularies = getDrugFormularyPlanIds(plan.category, stateCode);
+    for (const df of drugFormularies) {
+      if (!planIdsToSearch.includes(df)) {
+        planIdsToSearch.push(df);
+      }
+    }
+  }
+
   // Build the filter
   const planFilter = planIdsToSearch
     .map((id) => `plan_id eq '${id}'`)
@@ -435,7 +510,7 @@ export async function searchPlan(
   });
 
   // Collect results
-  const chunks: SearchChunk[] = [];
+  let chunks: SearchChunk[] = [];
   for await (const result of results.results) {
     const doc = result.document;
     chunks.push({
@@ -447,6 +522,18 @@ export async function searchPlan(
       stateCode: doc.state_code,
       chunkIndex: doc.chunk_index,
       totalChunks: doc.total_chunks,
+    });
+  }
+
+  // For drug queries, boost formulary docs to the top
+  if (isDrugQuery && chunks.length > 0) {
+    const drugFormularies = getDrugFormularyPlanIds(plan.category, stateCode);
+    chunks = chunks.sort((a, b) => {
+      const aIsDrugDoc = drugFormularies.includes(a.planId);
+      const bIsDrugDoc = drugFormularies.includes(b.planId);
+      if (aIsDrugDoc && !bIsDrugDoc) return -1;
+      if (!aIsDrugDoc && bIsDrugDoc) return 1;
+      return b.score - a.score; // Otherwise sort by score
     });
   }
 

@@ -1,8 +1,8 @@
 import { app, HttpRequest, HttpResponseInit, InvocationContext } from "@azure/functions";
 import * as SpeechSDK from "microsoft-cognitiveservices-speech-sdk";
 
-const GREETING_TEXT = "Hello! Thanks for calling. One moment while we connect you.";
-const GREETING_VOICE = "en-US-JennyNeural";
+const GREETING_TEXT = "Hello and welcome to OpenScope! I'm your virtual benefits assistant. You can ask me anything about your coverage, copays, deductibles, or what services are covered. How can I help you today?";
+const GREETING_VOICE = "en-US-Ava:DragonHDLatestNeural"; // Ava Dragon HD Latest - natural, high-quality voice
 
 // Cache synthesized greeting in-memory to avoid re-synthesizing on every call.
 let cachedGreetingWav: ArrayBuffer | null = null;
@@ -19,8 +19,8 @@ async function synthesizeGreetingWav(context: InvocationContext): Promise<ArrayB
 
   const speechConfig = SpeechSDK.SpeechConfig.fromSubscription(speechKey, speechRegion);
   speechConfig.speechSynthesisVoiceName = GREETING_VOICE;
-  // RIFF WAV container, PCM 16kHz 16-bit mono (compatible with ACS play)
-  speechConfig.speechSynthesisOutputFormat = SpeechSDK.SpeechSynthesisOutputFormat.Riff16Khz16BitMonoPcm;
+  // RIFF WAV container, PCM 24kHz 16-bit mono (required for Dragon HD voices, compatible with ACS play)
+  speechConfig.speechSynthesisOutputFormat = SpeechSDK.SpeechSynthesisOutputFormat.Riff24Khz16BitMonoPcm;
 
   const synthesizer = new SpeechSDK.SpeechSynthesizer(speechConfig);
   try {

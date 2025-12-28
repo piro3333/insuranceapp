@@ -1,0 +1,3888 @@
+{
+  "timestamp": "2025-12-28T05:11:00.732Z",
+  "summary": {
+    "totalTests": 100,
+    "totalPassed": 86,
+    "overallPct": 86
+  },
+  "sectionStats": {
+    "Plan Identification": {
+      "total": 10,
+      "passed": 9
+    },
+    "Medicaid MCO": {
+      "total": 12,
+      "passed": 11
+    },
+    "CHIP": {
+      "total": 8,
+      "passed": 8
+    },
+    "PEIA": {
+      "total": 12,
+      "passed": 10
+    },
+    "Marketplace ACA": {
+      "total": 14,
+      "passed": 13
+    },
+    "Drug Coverage": {
+      "total": 16,
+      "passed": 12
+    },
+    "Prior Auth": {
+      "total": 12,
+      "passed": 9
+    },
+    "Network": {
+      "total": 10,
+      "passed": 10
+    },
+    "Trick Questions": {
+      "total": 6,
+      "passed": 4
+    }
+  },
+  "results": [
+    {
+      "id": "A1",
+      "section": "Plan Identification",
+      "question": "Is that Medicaid or Marketplace?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The Wellpoint plan described is a Medicaid managed care plan for West Virginia, not a Marketplace plan. It specifically serves Medicaid and WVCHIP members under a contract with the West Virginia Department of Human Services (DoHS) (Source 6). The documents repeatedly reference Medicaid benefits, copayments, and coverage rules for Medicaid members (Sources 1, 3, 4, 6, 10). \n\nIf you need more details about your coverage or benefits, you can call Wellpoint Customer Care at 800-782-0095 (TTY 711).",
+      "sources": [
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 4.913584,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 4.8591385,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 4.0650077,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 3.9686954,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 3.845631,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 57,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A2",
+      "section": "Plan Identification",
+      "question": "What plan is that?",
+      "planMatched": "The Health Plan - Medicaid (Mountain Health Trust)",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The Health Plan - Medicaid (Mountain Health Trust) is a Medicaid managed care program in West Virginia. It provides many services beyond regular Medicaid benefits, typically requiring members to go through their Primary Care Provider (PCP) for most benefits. The plan covers emergency care without prior approval and offers access to a network of providers, including specialist referrals through the PCP. Members have rights to privacy, nondiscrimination, and can change their PCP at any time. Member services are available at 1-888-613-8385 (TTY 711) for assistance. (Sources: 1, 3, 4, 5, 10)",
+      "sources": [
+        {
+          "file": "MCO_THP.pdf",
+          "score": 4.994095,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 3.8670404,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 3.7461767,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 3.5526319,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 3.1982243,
+          "planId": "WV_MCO_THP"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A3",
+      "section": "Plan Identification",
+      "question": "Is that the same as Medicaid?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "PEIA - Plan A (State Employees) is not the same as Medicaid. PEIA is a health insurance plan for active employees of state agencies, colleges, universities, and county boards of education in West Virginia, among others. It provides coverage including medical, prescription drugs, and other benefits with specific copays and deductibles (Source 1). Medicaid is a separate state and federally funded program that provides health coverage primarily for low-income individuals and families.\n\nAdditionally, the documents mention that if a spouse has Medicaid, the spousal coverage surcharge does not apply, indicating that Medicaid is a different program from PEIA coverage (Source 1).\n\nIf you want to understand how PEIA coverage interacts with Medicaid or if you qualify for Medicaid, it is best to contact your plan or Medicaid directly.",
+      "sources": [
+        {
+          "file": "PEIA_A.pdf",
+          "score": 4.767047,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 4.698222,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 4.258962,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 3.9180088,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 3.9066262,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A4",
+      "section": "Plan Identification",
+      "question": "Is that employer or Marketplace?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "This plan is a Marketplace (ACA) plan, not an employer-sponsored plan. It is specifically described as \"Highmark BCBS - Marketplace (ACA) - Silver\" and references buying individual insurance coverage through the Health Insurance Marketplace (Source 1, Source 2).",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.816497,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.4787235,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 3.63874,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A5",
+      "section": "Plan Identification",
+      "question": "Is that Medicaid or ACA in WV?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The CareSource - Marketplace (ACA) - Silver plan in West Virginia is an ACA (Affordable Care Act) Marketplace plan, not Medicaid. It is a Qualified Health Plan offered through the Health Insurance Marketplace, as stated in Source 8: \"CareSource is a Qualified Health Plan Issuer in the Health Insurance Marketplace\" and \"This EOC covers the terms and conditions under which CareSource will provide Health Care Services to you resulting from Sickness, Injury or Behavioral Health Disorders.\"\n\nAdditionally, the plan references coordination with Medicaid and Medicare but is distinct from Medicaid coverage (Source 1 and Source 7). For example, Source 1 mentions special enrollment periods including loss of Medicaid coverage as a qualifying event, indicating this plan is separate from Medicaid.\n\nTherefore, this plan is an ACA Marketplace plan in WV, not Medicaid.",
+      "sources": [
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.808119,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.808119,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.704648,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.704648,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 4.696528,
+          "planId": "WV_REF_CS_DRUG"
+        }
+      ],
+      "searchDurationMs": 41,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A6",
+      "section": "Plan Identification",
+      "question": "Is that Marketplace?",
+      "planMatched": "The Health Plan - Medicaid (Mountain Health Trust)",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The Health Plan - Medicaid (Mountain Health Trust) is a Medicaid plan, not a Marketplace plan. If you need more details, please contact your plan directly.",
+      "sources": [],
+      "searchDurationMs": 12,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [THP_COMM.pdf, MCO_THP.pdf] but got []"
+      ]
+    },
+    {
+      "id": "A7",
+      "section": "Plan Identification",
+      "question": "Is it the same benefits as Medicaid?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "WV CHIP - Gold/Blue (Kids) benefits are similar but not exactly the same as Medicaid. WVCHIP covers a comprehensive range of health care services for children, including doctor visits, check-ups, vision and dental visits, immunizations, prescriptions, hospital stays, mental health, and special needs services (Source 8). \n\nHowever, WVCHIP is a separate program from Medicaid, and while providers must enroll with WVCHIP similarly to Medicaid, the plans are distinct (Source 3, 7). Also, if a child is covered by Medicaid and the guardian chooses Medicaid over WVCHIP, WVCHIP coverage ends (Source 2).\n\nIn summary, WVCHIP provides a broad set of benefits for children but is a separate program from Medicaid with its own enrollment and coverage rules.\n\nIf you want details on specific benefit differences or coverage limits, please contact your plan directly.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 8.237612,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 8.031277,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 5.3395514,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 5.040666,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 4.712885,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 32,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A8",
+      "section": "Plan Identification",
+      "question": "Is that Medicare?",
+      "planMatched": "Humana - Medicare Advantage (Gold Plus)",
+      "planCategory": "medicare",
+      "matchMethod": "planDescription",
+      "answer": "Yes, Humana Gold Plus H5619-113 (HMO-POS) is a Medicare Advantage plan with a Medicare contract. To be eligible, you must be entitled to Medicare Part A and enrolled in Medicare Part B (Source 3, Source 6). You must also continue to pay your Medicare Part B premium while enrolled in this plan (Source 1).",
+      "sources": [
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 3.1641648,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 3.1265492,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 2.9959414,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 2.910112,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 2.90538,
+          "planId": "WV_HUM_MAPD"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A9",
+      "section": "Plan Identification",
+      "question": "Is that an employer plan?",
+      "planMatched": "Tricare East - Military/Vets",
+      "planCategory": "military",
+      "matchMethod": "planDescription",
+      "answer": "No, TRICARE East - Military/Vets is not an employer plan. It is a health care program provided by the Department of Defense for eligible service members, retirees, and their families. Coverage is based on military status rather than employment with a civilian employer. For example, TRICARE Prime is similar to an HMO but is specifically for active duty service members, retirees, and eligible family members (Source 5). Other plans like TRICARE Reserve Select and TRICARE Retired Reserve are premium-based plans for qualified reserve members and their families (Sources 2 and 9). \n\nIf you are looking for employer-based coverage, TRICARE does not fall into that category. For more details, you may contact TRICARE East customer service at 800-444-5445 or visit www.tricare.mil/east (Source 8).",
+      "sources": [
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 4.420586,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 2.0847516,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 1.8538973,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 1.7170668,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 1.5837626,
+          "planId": "WV_TRI_EAST"
+        }
+      ],
+      "searchDurationMs": 40,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "A10",
+      "section": "Plan Identification",
+      "question": "How do you figure out which plan I'm on?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "To figure out which specific Aetna Better Health - Medicaid plan you are on, you can check your member ID card, which lists your PCP and plan details (Source 5). If you are unsure or need help identifying your plan, you can call Aetna Better Health Member Services at 1-888-348-2922 (TTY: 711) for assistance (Sources 1, 5, 7). They can provide specific information about your plan and coverage.",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.698069,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.4993052,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.446668,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.437665,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.2104697,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B1",
+      "section": "Medicaid MCO",
+      "question": "Do I need a referral to see a specialist?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "You do not need a formal referral from your PCP to see a specialist as long as the specialist is in the Aetna Better Health provider network. Your PCP can recommend a specialist, but you can schedule the appointment yourself without a referral. For women’s health specialists (such as obstetricians, gynecologists, and certified nurse midwives), you have direct access for routine and preventive care without PCP approval. However, if you want to see a provider outside the network, your PCP must request approval from Aetna Better Health first (called a service authorization). Behavioral health services also do not require a referral.\n\nSources:  \n- Source 1: \"You do not need an okay from your PCP or permission from us\" for women’s health specialists; PCP must ask for approval for out-of-network providers.  \n- Source 2: \"You don’t need a formal referral from your PCP as long as the specialist is in our provider network.\"  \n- Source 4: \"You do not need a referral for behavioral health services.\"  \n- Source 9: PCP must request approval for out-of-network providers (service authorization).",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 14.685762,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 11.089882,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 10.463524,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 9.079213,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 7.7753987,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B2",
+      "section": "Medicaid MCO",
+      "question": "Do I need prior authorization for an MRI?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Yes, you need prior authorization for an MRI under the Wellpoint - Medicaid plan in West Virginia. All special X-rays, including MRI scans, require approval from the plan before the service is provided. Your provider must request this authorization from the Utilization Management department. If the prior authorization is not obtained before the MRI, the service will be denied (Sources 1 and 2).\n\nFor assistance, your provider or PCP can call Utilization Management at 866-655-7423 to request approval. You will be notified in writing if the authorization is denied, and you have the right to appeal the decision (Sources 1 and 3).",
+      "sources": [
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 13.671804,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 12.931633,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 10.332359,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 9.521664,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 8.953805,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B3",
+      "section": "Medicaid MCO",
+      "question": "Can I go to urgent care without calling my PCP first?",
+      "planMatched": "The Health Plan - Medicaid (Mountain Health Trust)",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "You can visit an urgent care center when you have an injury or illness that needs prompt care but is not an emergency. However, you should schedule an urgent care appointment by calling your PCP first. Your PCP can make the appointment for you or help you decide what to do (Sources 1 and 2). \n\nIf you are traveling and too far from your PCP’s office, you may also get urgent care without prior PCP contact (Source 2). \n\nSo generally, you should call your PCP before going to urgent care unless you are away from home and cannot reach your PCP.\n\nFor assistance, you can call Member Services at 1-888-613-8385.",
+      "sources": [
+        {
+          "file": "MCO_THP.pdf",
+          "score": 19.715181,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 15.119121,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 14.276888,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 13.629979,
+          "planId": "WV_MCO_THP"
+        },
+        {
+          "file": "MCO_THP.pdf",
+          "score": 12.912976,
+          "planId": "WV_MCO_THP"
+        }
+      ],
+      "searchDurationMs": 29,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B4",
+      "section": "Medicaid MCO",
+      "question": "Does WV Medicaid cover dental for adults?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Yes, West Virginia Medicaid through Aetna Better Health covers dental services for adults age 21 and older. Covered adult dental benefits include diagnostic, preventive, restorative, and emergency dental services. Non-emergency dental services for adults are limited to $2,000 per member per two-year budget period. Emergency dental services include treatment for fractures, pain reduction, or infection elimination. Cosmetic dental services are not covered for adults. Pregnant CHIP members age 21 and older have no limits on State Plan covered dental services. (Sources: 3, 4)\n\nFor questions about dental benefits or to find a dental provider, members can call Liberty Dental at 1-800-267-6610 (TTY: 711). (Source: 5)",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 18.553303,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 16.078735,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 13.293904,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 12.480684,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 12.076899,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B5",
+      "section": "Medicaid MCO",
+      "question": "Does WV Medicaid cover vision exams or glasses?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Yes, WV Medicaid through Wellpoint covers vision exams and glasses. Specifically, for children under 21 years of age, coverage includes eye exams, treatment lenses, frames, and repairs. For adults 21 and older, coverage includes medical treatment, an annual dilated retinal exam for members with diabetes, one pair of glasses after cataract surgery, and certain contact lenses for specific diagnoses. However, prescription sunglasses and designer frames are not covered. These vision services are provided through Superior Vision. (Source 1)",
+      "sources": [
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 26.750566,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 17.337086,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 13.706045,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 12.948457,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 12.599338,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B6",
+      "section": "Medicaid MCO",
+      "question": "Can I see an out-of-state doctor with WV Medicaid?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "With Aetna Better Health - Medicaid in West Virginia, you can see an out-of-state doctor only if the care is needed and there are no Aetna Better Health providers who can give you the care you need within the network. This out-of-network care must be preauthorized before your visit, and your PCP or the provider must request this prior authorization. If approved, the cost will not be greater than if you received the services within the network, and you can continue to get the approved care outside the network as long as no in-network providers can provide it. (Source 2)\n\nFor any questions or to start the authorization process, you should call Member Services at 1-888-348-2922 (TTY: 711).",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 17.943443,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 13.568199,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 13.412351,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 13.034388,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 12.754272,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 19,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B7",
+      "section": "Medicaid MCO",
+      "question": "What's the copay for primary care visits?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "There is no copay for primary care visits under Aetna Better Health - Medicaid in West Virginia. Specifically, Source 3 states: \"There will be no copayments for... Visits to your PCP (Primary Care Provider).\" \n\nIf you receive a bill beyond your copay amount for a covered service, you should contact the plan. \n\nFor more information, you can call Member Services at 1-888-348-2922 (TTY: 711).\n\n(Source: Aetna Better Health of West Virginia Member Handbook – Mountain Health Trust, August 2025, Source 3)",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.58689,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 5.555838,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.907869,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.440061,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.348199,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 46,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B8",
+      "section": "Medicaid MCO",
+      "question": "What's the copay for prescriptions on Medicaid?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The copay for prescription drugs under Aetna Better Health - Medicaid in West Virginia is based on the total allowed charge of the medication as follows (same for all Medicaid members regardless of income):\n\n- $0.00 - $5.00: $0 copay  \n- $5.01 - $10.00: $0.50 copay  \n- $10.01 - $25.00: $1.00 copay  \n- $25.01 - $50.00: $2.00 copay  \n- $50.01 and above: $3.00 copay  \n\nHowever, copayments will not be collected from Medicaid members for prescriptions if they are under age 21, pregnant (including 12 months after pregnancy), receiving family planning services, emergency services, approved ACIP vaccines, behavioral health services, hospice care, nursing home residents, American Indians and Alaska Natives, or if they have met their household maximum cost-sharing limit for the quarter (Source 4, 5).\n\nFor questions about specific prescriptions, you can contact Gainwell Technologies at 1-888-483-0797 (Source 2, 10).",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 5.9845486,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.864731,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 5.0753603,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.3987575,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.1816216,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B9",
+      "section": "Medicaid MCO",
+      "question": "How do I know if my medication is covered?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The plan documents do not provide a direct list of covered medications or a specific process for checking if a medication is covered. However, coverage decisions, including for new medical treatments, are made by a review group of PCPs, specialists, and medical directors who determine if a treatment is medically necessary based on government approval and reliable studies (Source 2).\n\nTo find out if your specific medication is covered, you should:\n\n- Contact your healthcare provider, who can submit a request to Wellpoint for approval if needed.\n- Call Wellpoint Member Services at 800-782-0095 (TTY 711) for assistance with medication coverage questions.\n\nThis will ensure you get the most accurate and up-to-date information about your medication coverage under Wellpoint - Medicaid.",
+      "sources": [
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 11.689367,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 11.472646,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 10.195226,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 9.793969,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 9.699364,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 52,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [MEDICAID_PDL.pdf] but got [MCO_WELL.pdf, MCO_WELL.pdf, MCO_WELL.pdf, MCO_WELL.pdf, MCO_WELL.pdf]"
+      ]
+    },
+    {
+      "id": "B10",
+      "section": "Medicaid MCO",
+      "question": "Are there tiers for Medicaid drugs or is it different?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Aetna Better Health - Medicaid does not use traditional drug tiers like commercial plans. Instead, the plan has a Preferred Drug List (PDL) with preferred and non-preferred drugs. Prior authorization and clinical criteria apply, especially for non-preferred drugs, which require medical reasoning beyond convenience or compliance to justify use over preferred agents. Quantity limits and other utilization restrictions may also apply. (Source 1)\n\nRegarding copayments for pharmacy, Medicaid members pay copays based on the total allowed charge of the medication, not by drug tiers. Copays range from $0 to $3 depending on the drug cost, and some members and services are exempt from copays. (Source 3, 4)\n\nFor specific questions about a drug's status or coverage, members can contact Gainwell Technologies at 1-888-483-0797.",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 6.285636,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 7.8624873,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 7.0033407,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.7711754,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.5692096,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 49,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B11",
+      "section": "Medicaid MCO",
+      "question": "What happens if my medicine needs prior authorization?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "If your medicine requires prior authorization, your doctor or provider must request approval from Aetna Better Health's Prior Authorization team before you receive the medication. They should call at least two working days before the scheduled care, although earlier notification is preferred. The team may ask for written documentation to show that the medicine is medically necessary. If the prior authorization is not approved, you will receive a written notice, and you have the right to appeal the decision. For questions or assistance, you or your provider can call Member Services at 1-888-348-2922 (TTY: 711) (see Sources 4 and 5).",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 10.885856,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 10.272939,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 10.214513,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 9.751513,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 8.625492,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "B12",
+      "section": "Medicaid MCO",
+      "question": "Does Medicaid cover physical therapy and how many visits?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Yes, Wellpoint - Medicaid covers physical therapy when it is medically necessary and ordered by a provider as part of a written plan of care. Coverage includes treatment to correct or improve conditions.\n\nThere is a limit of 20 combined visits per calendar year for physical and occupational therapy. After 20 visits, you need prior authorization (an OK) from the plan to continue therapy. This 20-visit limit is combined with chiropractic services, meaning physical therapy and chiropractic visits together cannot exceed 20 visits per year without approval. (Sources: 1, 2, 3)\n\nYou are also allowed one evaluation and two reevaluations per year for physical therapy. (Source: 2)\n\nIf you have further questions or need prior authorization, you should contact Wellpoint at 800-782-0095 (TTY 711).",
+      "sources": [
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 15.532564,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 14.17831,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 13.628345,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 13.5827465,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 13.467565,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 19,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C1",
+      "section": "CHIP",
+      "question": "What dental benefits do kids get?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "Kids covered under WV CHIP - Gold/Blue (Kids) receive comprehensive dental benefits with no copays for most services unless they are Premium members, who pay $25 per visit for most non-preventive dental procedures (max $150 per family) [Source 6].\n\nCovered dental services without copay include:\n- Dental exams every 6 months\n- Cleanings and fluoride treatments every 6 months\n- Bitewing X-rays every 6 months\n- Full mouth X-rays (Panorex) every 36 months\n- Sealants (one per tooth every 3 years)\n- Treatment of abscesses\n- Crowns\n- Palliative and analgesic treatments\n- Consultations\n- Interim caries arresting medicaments (2 per tooth per year) without mechanical removal of sound tooth structure\n- Sedation (IV/conscious/nitrous oxide)\n\nComprehensive orthodontic treatment is covered once per lifetime [Source 6].\n\nPrior authorization is required for services performed outside the dental office facility [Source 6].\n\nIf you need more details or have specific questions, you can contact KEPRO at 1-888-571-0262 for prior authorization or your dental provider.\n\nReferences: Source 6 (Dental Services section).",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 11.546905,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.930145,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.068743,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.349178,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.117494,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C2",
+      "section": "CHIP",
+      "question": "Does CHIP cover braces?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The provided WV CHIP - Gold/Blue (Kids) plan documents do not explicitly mention coverage for braces or orthodontic services. Orthopedic shoes are noted as not covered unless attached to a brace, but there is no clear information about dental braces or orthodontics.\n\nBecause the information is unclear regarding braces coverage, I recommend you call WVCHIP directly at 1-877-982-2447 or Gainwell Technologies at 1-800-479-3310 to confirm whether braces are covered under your specific plan.\n\nSources: No direct mention found in the provided documents; see Source 1 and Source 4 for coverage details and contact information.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.5504026,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.063033,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 6.4314384,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 6.334104,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 6.334104,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C3",
+      "section": "CHIP",
+      "question": "What vision benefits does WV CHIP include?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The provided WV CHIP - Gold/Blue (Kids) plan documents do not include specific details about vision benefits such as coverage limits, copays, or services covered. They mention that vision claims are processed by Gainwell Technologies and that an Explanation of Benefits (EOB) will be sent after vision services are used (Source 1, Source 2), but no explicit vision benefit details are given.\n\nFor precise information about vision benefits under WV CHIP, including covered services and any copayments, it is recommended that you contact WV CHIP directly or refer to your member handbook or the WV CHIP website at www.chip.wv.gov. You may also call the WV CHIP Helpline at 1-877-982-2447 for assistance.\n\nIn summary, vision benefits are included but specific coverage details are not provided in the documents reviewed. Please contact WV CHIP for full details.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 15.671537,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 11.293619,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 11.079822,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.487189,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.335041,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C4",
+      "section": "CHIP",
+      "question": "Is CHIP medical coverage the same as Medicaid MCO coverage?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "CHIP medical coverage under WVCHIP is similar but not exactly the same as Medicaid MCO coverage. WVCHIP transitioned its membership to managed care on January 1, 2021, participating in Mountain Health Trust, which offers members a choice of three MCOs. Once enrolled in an MCO, the MCO administers WVCHIP benefits by establishing a provider network, setting prior authorization rules, and paying claims. However, pharmacy and Birth-to-Three benefits remain Fee-for-Service (FFS) regardless of MCO enrollment. Also, prior authorization rules may differ between FFS and MCOs (e.g., speech therapy visit limits). All members, whether in FFS or MCO, receive the benefits listed in the WVCHIP Summary Plan Description (SPD) (Sources 4, 7, 10).\n\nIn summary, WVCHIP benefits remain consistent, but the administration and some rules differ when covered through an MCO versus FFS Medicaid-like coverage.\n\nIf you want details on specific differences in coverage or rules, you should refer to your MCO member handbook or contact your MCO directly.\n\nSources:  \n- Source 4: SPD and prior authorization rules differences between FFS and MCO  \n- Source 7: WVCHIP transition to Mountain Health Trust MCOs  \n- Source 10: Description of WVCHIP MCO enrollment and administration",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 16.471298,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 15.51969,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 12.670385,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 12.41302,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 11.322284,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C5",
+      "section": "CHIP",
+      "question": "Are prescriptions on CHIP the same cost as Medicaid?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The WV CHIP - Gold/Blue (Kids) plan has specific copayments for prescriptions that differ from Medicaid. For example, under WVCHIP Gold and Blue plans, generic prescriptions have no copay, but listed brand prescriptions have copays of $5 (Gold) or $10 (Blue), and non-listed brand prescriptions require paying full retail cost (Source 10). Medicaid typically does not charge copays for prescriptions or has different cost-sharing rules.\n\nTherefore, prescription costs under WVCHIP are not necessarily the same as Medicaid. For detailed copay amounts and coverage, you can call CVS Caremark at 1-800-241-3260 or the WVCHIP Helpline at 1-877-982-2447 (Source 5).\n\nIn summary, prescriptions on WVCHIP have specific copays and cost-sharing that may differ from Medicaid coverage.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.023268,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.648562,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.08022,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.814946,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.702297,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 22,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C6",
+      "section": "CHIP",
+      "question": "Do CHIP kids need referrals for specialists?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The provided WV CHIP - Gold/Blue (Kids) plan documents do not clearly state whether referrals are required for specialist visits. To get a definitive answer about the need for specialist referrals under this plan, it is recommended that you contact the WVCHIP Helpline directly at 1-877-982-2447. They can provide specific details about referral requirements for specialists in your child's coverage.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 13.812982,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 12.326283,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.949671,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.8582644,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.530221,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C7",
+      "section": "CHIP",
+      "question": "Does CHIP cover urgent care without approval?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The provided WV CHIP - Gold/Blue (Kids) plan documents do not explicitly state whether urgent care services require prior approval or can be accessed without approval. For specific details on urgent care coverage and any prior authorization requirements, it is recommended that you contact the WVCHIP Helpline at 1-877-982-2447 or call Gainwell Technologies at 1-800-479-3310 for clarification.\n\nSources: General plan information and contact numbers from Source 1 and Source 5.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.869064,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.8667355,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.841238,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.734332,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.260725,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 35,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "C8",
+      "section": "CHIP",
+      "question": "If my child needs surgery, does CHIP require prior authorization?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "Yes, WV CHIP - Gold/Blue (Kids) requires prior authorization for surgery. Specifically, all inpatient admissions to hospitals or facilities, which would include surgeries requiring admission, require prior authorization. Additionally, prior authorization is required for certain outpatient procedures such as MRI, MRA, and some surgeries including cosmetic/reconstructive surgery related to accidents or birth defects. Providers must contact KEPRO at 1-888-571-0262 for prior authorization requests. Failure to obtain prior authorization may result in the member being responsible for the full cost of the service (Sources 1, 6, 7, 8).\n\nFor detailed coordination, it is best to have your child's physician contact KEPRO early in the process to ensure authorization is obtained.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 17.096022,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 15.068058,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 14.98536,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 14.286579,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 13.317353,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 55,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D1",
+      "section": "PEIA",
+      "question": "What's my specialist copay?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "For PEIA - Plan A (State Employees), the specialist office visit copay is $40 per visit, with the deductible waived. This applies to in-network specialist visits. (Source 3, Source 8)",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.135136,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 8.619128,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 7.8541765,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.717228,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 7.4171314,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 22,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D2",
+      "section": "PEIA",
+      "question": "What's my ER copay?",
+      "planMatched": "PEIA - Plan B (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "For PEIA - Plan B (State Employees), the Emergency Room (ER) copay is $200 per visit. This copay is waived if you are admitted to the hospital. In addition to the copay, the deductible and 30% coinsurance apply for ER visits unless admitted. This applies to in-network services in West Virginia. \n\n(Source: Source 5)",
+      "sources": [
+        {
+          "file": "REF_PEIA_DRUG.pdf",
+          "score": 6.1176367,
+          "planId": "WV_REF_PEIA_DRUG"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.5912,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_B.pdf",
+          "score": 7.5363903,
+          "planId": "WV_PEIA_B"
+        },
+        {
+          "file": "PEIA_B.pdf",
+          "score": 6.89893,
+          "planId": "WV_PEIA_B"
+        },
+        {
+          "file": "PEIA_B.pdf",
+          "score": 6.4116654,
+          "planId": "WV_PEIA_B"
+        }
+      ],
+      "searchDurationMs": 46,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D3",
+      "section": "PEIA",
+      "question": "Does Plan C work like an HSA plan?",
+      "planMatched": "PEIA - Plan C (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, PEIA Plan C works like an HSA plan. It is an IRS-qualified High Deductible Health Plan (HDHP) designed to work with a Health Savings Account (HSA) or a Health Reimbursement Arrangement (HRA). The plan features a high deductible that must be met before coverage begins, and medical and prescription drug deductibles are combined. Members are responsible for choosing and enrolling in an HSA or HRA themselves. (Sources: 3, 4)",
+      "sources": [
+        {
+          "file": "PEIA_C.pdf",
+          "score": 18.054352,
+          "planId": "WV_PEIA_C"
+        },
+        {
+          "file": "PEIA_RULES_C.pdf",
+          "score": 17.672087,
+          "planId": "WV_PEIA_RULES_C"
+        },
+        {
+          "file": "PEIA_C.pdf",
+          "score": 15.877507,
+          "planId": "WV_PEIA_C"
+        },
+        {
+          "file": "PEIA_RULES_C.pdf",
+          "score": 9.550239,
+          "planId": "WV_PEIA_RULES_C"
+        },
+        {
+          "file": "PEIA_RULES_C.pdf",
+          "score": 9.119616,
+          "planId": "WV_PEIA_RULES_C"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D4",
+      "section": "PEIA",
+      "question": "Do I need referrals to see specialists?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "For PEIA - Plan A (State Employees), referrals to see specialists are coordinated through the Comprehensive Care Partnership (CCP) Program if you are enrolled in it. In the CCP program, your chosen CCP provider is responsible for coordinating care with specialists when needed. If you are not in the CCP program, the plan information does not explicitly state a referral requirement for specialists, but coordination of care is emphasized for CCP members (Sources 3, 4, and 5).\n\nFor urgent care outside the network, you must call UMR for a referral or approval to see an out-of-network provider (Source 6).\n\nIn summary:\n- If enrolled in CCP, your CCP provider coordinates specialist referrals.\n- If not in CCP, the plan does not clearly specify referral requirements; you may want to contact PEIA or UMR directly for clarification.\n- For urgent or out-of-network care, prior approval/referral from UMR is required.\n\nIf you need more specific guidance, please call PEIA Customer Solutions at 1-304-558-7850 or toll-free 1-888-680-7342.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.954998,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.413543,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 7.997443,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.4306235,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.326327,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D5",
+      "section": "PEIA",
+      "question": "Is physical therapy covered and how many visits?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, physical therapy is covered under PEIA - Plan A (State Employees) as part of the Outpatient Therapy benefit. Coverage includes up to 20 visits per plan year with a $10 copay per visit and the deductible waived for visits 1-20. For visits beyond 20, coverage requires pre-certification by UMR, and those visits are subject to a $25 copay plus deductible and 20% coinsurance. Out-of-network visits have higher cost-sharing and require prior approval. (Sources 4 and 7)",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.571219,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.264921,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.871257,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 11.0173,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.6099825,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D6",
+      "section": "PEIA",
+      "question": "What's my deductible?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "The deductible for PEIA - Plan A (State Employees) is $1,750 for an individual and $3,500 for a family annually. This deductible applies before most coinsurance and copayments are required for covered services (Source 7 and Source 10).\n\nIf you need more detailed information about how the deductible applies to specific services or out-of-network care, please let me know!",
+      "sources": [
+        {
+          "file": "PEIA_A.pdf",
+          "score": 6.424865,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 6.364549,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 4.7385983,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 4.66935,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 4.6682367,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 40,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D7",
+      "section": "PEIA",
+      "question": "Are imaging tests like MRI subject to deductible?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, imaging tests like MRI are subject to the deductible under PEIA - Plan A (State Employees). Specifically, outpatient MRI services are covered with applicable coinsurance after the deductible is met. Additionally, there is a $100 copayment for advanced imaging services including MRI, CT scans, and MRA, plus applicable coinsurance after the deductible (Sources 1, 2, 3, and 4). \n\nSummary:\n- $100 copayment for MRI (advanced imaging)\n- Deductible must be met first\n- Then applicable coinsurance applies\n\nReferences:\n- Source 1: \"MRI services... are covered with applicable coinsurance after the deductible is met.\"\n- Source 2: \"Advanced Imaging Services (CT Scans, MRA, MRI): This benefit is subject to a $100 copayment and applicable coinsurance after the deductible has been met.\"\n- Source 3: \"Advanced Imaging services: CT Scans, MRA, MRI 20% coinsurance after deductible... In WV: $100 copay + Deductible + 20%\"\n- Source 4: \"Imaging (CT/MRA/MRI) $100 copayment + deductible and coinsurance\"",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 23.673248,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 20.897789,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 15.091612,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.865745,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.582727,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D8",
+      "section": "PEIA",
+      "question": "Are lab tests covered before deductible?",
+      "planMatched": "PEIA - Plan B (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "For PEIA - Plan B (State Employees), lab tests that are part of the Annual Routine Physical and Screening (such as general health panel and lipid panel) are covered at 100% with no deductible, copayment, or coinsurance once per plan year. However, any additional lab work or diagnostic testing provided during a visit that is not part of the routine screening and has a supporting diagnosis will be subject to the deductible, coinsurance, and copayments.\n\nSpecifically:\n- Routine preventive lab tests (general health panel, lipid panel) during the annual physical are covered before the deductible (Source 3).\n- Other outpatient diagnostic lab tests ordered by a physician are covered with applicable coinsurance after the deductible is met (Source 8).\n- Pre-admission testing, diagnostic x-ray, and lab services are subject to 20% coinsurance after the deductible (Source 7).\n\nIn summary, routine preventive lab tests are covered before the deductible, but other lab tests are subject to the deductible and cost-sharing.\n\nReferences: Source 3, Source 7, Source 8 from PEIA_RULES_ABD.pdf",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.518106,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.863091,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.079605,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.840577,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.474142,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [PEIA_B.pdf] but got [PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf]"
+      ]
+    },
+    {
+      "id": "D9",
+      "section": "PEIA",
+      "question": "If a drug is non-preferred what does that mean for me?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "If a drug is non-preferred under PEIA Plan A, it means the drug is a brand-name medication that does not appear on the West Virginia Preferred Drug List (WVPDL). For these non-preferred drugs, you will pay 75% coinsurance after meeting the prescription drug deductible. This is a significantly higher cost compared to preferred drugs, which have set copayments.\n\nIf your doctor prescribes a non-preferred drug, you must have tried and failed on generic and preferred brand alternatives first. Your provider can file an appeal with Express Scripts to potentially lower your out-of-pocket cost from 75% coinsurance to the preferred drug copay if approved (Source 2).\n\nAdditionally, non-preferred drugs are not eligible for maintenance medication discounts and must be purchased in a 90-day supply if on the maintenance list (Source 9).\n\nSummary:\n- Non-preferred drugs = brand-name drugs not on WVPDL\n- You pay 75% coinsurance after deductible\n- Appeal possible to reduce cost to preferred copay with medical justification\n- No maintenance drug discount for non-preferred drugs\n- Must purchase 90-day supply for maintenance drugs (after initial fills)\n\nFor more details or assistance with appeals, contact Express Scripts Customer Care at 1-855-224-6247.\n\nReferences: Source 2, Source 9",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.689459,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.805689,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.788526,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.9636,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 10.813954,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 43,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [REF_PEIA_DRUG.pdf] but got [PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_A.pdf]"
+      ]
+    },
+    {
+      "id": "D10",
+      "section": "PEIA",
+      "question": "How do I know if my medication is Tier 2 or Tier 3?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "To determine if your medication is Tier 2 (preferred) or Tier 3 (non-preferred) under PEIA - Plan A, you should:\n\n- Check the WV Public Employees Insurance Agency Preferred Drug List (WVPDL) available at express-scripts.com. Medications on this list are generally Tier 2 preferred drugs. (Source 1)\n- Non-preferred (Tier 3) drugs are brand name drugs not on the WVPDL and require 75% coinsurance after the prescription drug deductible. (Source 2)\n- If your medication is not clearly listed or you want to confirm its tier, you can call Express Scripts Customer Care at 1-855-224-6247 for specific information about your drug’s tier and copay. (Source 2)\n\nIn summary, the best way to know your medication’s tier is to check the preferred drug list online or contact Express Scripts directly. If your doctor prescribes a non-preferred drug, an appeal process is available to potentially lower your out-of-pocket cost. (Source 2)",
+      "sources": [
+        {
+          "file": "REF_PEIA_DRUG.pdf",
+          "score": 8.453551,
+          "planId": "WV_REF_PEIA_DRUG"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 15.033701,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.147901,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.792751,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 9.908729,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 34,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D11",
+      "section": "PEIA",
+      "question": "Does PEIA cover telehealth visits?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, PEIA - Plan A (State Employees) covers telehealth visits. Services of a telehealth physician provided through PEIA’s telehealth vendor, ReviveHealth (formerly iSelectMD), are covered at 100% after a $10 copayment. You can access ReviveHealth 24/7 by calling (844) 433-8123 with the access code WV1144. Note that members with Medicare as primary are not eligible for this telehealth program. (Sources: PEIA_RULES_ABD.pdf, Sources 1 and 3)",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.157852,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.553726,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.492973,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 8.609084,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 8.28212,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "D12",
+      "section": "PEIA",
+      "question": "If I'm PEIA retired, why do I have two cards?",
+      "planMatched": "Humana - PEIA (Retired Teachers)",
+      "planCategory": "medicare",
+      "matchMethod": "planDescription",
+      "answer": "If you are a PEIA retired member, you may have two cards because starting January 1, 2026, the Humana/PEIA Medicare Advantage plan has been split into two separate parts: one card for Medicare Advantage medical benefits and a second card for the Prescription Drug Plan (Medicare Part D) coverage. This change is designed to improve plan flexibility and service, so members receive one ID card for medical services and another for prescriptions. (Source 6)",
+      "sources": [
+        {
+          "file": "HUM_PEIA.pdf",
+          "score": 12.935808,
+          "planId": "WV_HUM_PEIA"
+        },
+        {
+          "file": "HUM_PEIA.pdf",
+          "score": 12.053988,
+          "planId": "WV_HUM_PEIA"
+        },
+        {
+          "file": "HUM_PEIA.pdf",
+          "score": 9.602337,
+          "planId": "WV_HUM_PEIA"
+        },
+        {
+          "file": "HUM_PEIA.pdf",
+          "score": 9.4123955,
+          "planId": "WV_HUM_PEIA"
+        },
+        {
+          "file": "HUM_PEIA.pdf",
+          "score": 9.350667,
+          "planId": "WV_HUM_PEIA"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E1",
+      "section": "Marketplace ACA",
+      "question": "What's the deductible for 2026?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The deductible for the Highmark BCBS - Marketplace (ACA) - Silver plan in 2026 is $6,000 for an individual and $12,000 for a family when using network providers. For out-of-network providers, the deductible is $12,000 individual and $24,000 family. (Sources: 1, 3)",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.393669,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.30665,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.185015,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.1760516,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 3.8700716,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 41,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E2",
+      "section": "Marketplace ACA",
+      "question": "What's the out-of-pocket max?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Bronze",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The out-of-pocket maximum for the Highmark BCBS - Marketplace (ACA) - Bronze plan is:\n\n- $10,000 individual / $20,000 family for in-network services\n- $20,000 individual / $40,000 family for out-of-network services\n\nThis is the most you could pay in a year for covered services. Premiums, balance-billed charges, and services not covered by the plan do not count toward this limit. (Source 1)",
+      "sources": [
+        {
+          "file": "HIGH_ACA_BRNZ.pdf",
+          "score": 9.051891,
+          "planId": "WV_HIGH_ACA_BRNZ"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 7.748795,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 5.2040043,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_BRNZ.pdf",
+          "score": 3.1780438,
+          "planId": "WV_HIGH_ACA_BRNZ"
+        },
+        {
+          "file": "HIGH_ACA_BRNZ.pdf",
+          "score": 3.0131662,
+          "planId": "WV_HIGH_ACA_BRNZ"
+        }
+      ],
+      "searchDurationMs": 14,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E3",
+      "section": "Marketplace ACA",
+      "question": "Does Gold have copays before deductible?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Gold",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, the Highmark BCBS Marketplace (ACA) Gold plan has copays that apply before the deductible for many services. For example:\n\n- Primary care visits have a $30 copay with the deductible not applying.\n- Specialist visits have a $60 copay with the deductible not applying.\n- Urgent care visits have a $45 copay with the deductible not applying.\n- Outpatient mental health services have a $30 copay with the deductible not applying.\n- Prescription drugs have tiered copays ($15-$250) that do not apply to the deductible.\n\nThis means you pay these copays directly without needing to meet the deductible first for these services. (Sources: 2, 3, 4, 9)",
+      "sources": [
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 7.134557,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_GOLD.pdf",
+          "score": 12.071413,
+          "planId": "WV_HIGH_ACA_GOLD"
+        },
+        {
+          "file": "HIGH_ACA_GOLD.pdf",
+          "score": 11.7514715,
+          "planId": "WV_HIGH_ACA_GOLD"
+        },
+        {
+          "file": "HIGH_ACA_GOLD.pdf",
+          "score": 11.701469,
+          "planId": "WV_HIGH_ACA_GOLD"
+        },
+        {
+          "file": "HIGH_ACA_GOLD.pdf",
+          "score": 10.8083515,
+          "planId": "WV_HIGH_ACA_GOLD"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E4",
+      "section": "Marketplace ACA",
+      "question": "Does the deductible apply to prescriptions too?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - HSA",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, the deductible applies to prescriptions under this Highmark BCBS - Marketplace (ACA) - HSA plan. Prescription drug cost-sharing includes copays and coinsurance, but these amounts generally apply after meeting the overall deductible. For example, Tier 2 drugs have copays of $30/$60/$90 per prescription at retail, and Tier 4 drugs have 50% coinsurance with minimum and maximum amounts per prescription, indicating that these costs are subject to the deductible first (Source 4). Additionally, the plan summary states that copayments and coinsurance amounts shown are after your overall deductible has been met, if a deductible applies (Source 6). \n\nPreventive drugs or services may be exceptions, but for most prescriptions, you pay full cost until the deductible is met.\n\nIf you want to confirm details or exceptions, you may want to contact Highmark directly at 1-888-809-9121.",
+      "sources": [
+        {
+          "file": "HIGH_ACA_HSA.pdf",
+          "score": 9.897158,
+          "planId": "WV_HIGH_ACA_HSA"
+        },
+        {
+          "file": "HIGH_ACA_HSA.pdf",
+          "score": 9.5031,
+          "planId": "WV_HIGH_ACA_HSA"
+        },
+        {
+          "file": "HIGH_ACA_HSA.pdf",
+          "score": 8.349211,
+          "planId": "WV_HIGH_ACA_HSA"
+        },
+        {
+          "file": "HIGH_ACA_HSA.pdf",
+          "score": 7.7866955,
+          "planId": "WV_HIGH_ACA_HSA"
+        },
+        {
+          "file": "HIGH_ACA_HSA.pdf",
+          "score": 7.1731057,
+          "planId": "WV_HIGH_ACA_HSA"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E5",
+      "section": "Marketplace ACA",
+      "question": "What's the ER copay?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The emergency room (ER) copay for the Highmark BCBS - Marketplace (ACA) - Silver plan is 40% coinsurance. This applies to both in-network and out-of-network emergency room care, with out-of-network subject to the network deductible as well. (Sources 9 and 10)",
+      "sources": [
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 5.2939553,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 5.0979156,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 4.883031,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 4.5914593,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 4.422297,
+          "planId": "WV_REF_HIGH_DRUG"
+        }
+      ],
+      "searchDurationMs": 40,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [HIGH_ACA_SILV.pdf] but got [REF_HIGH_DRUG.pdf, REF_CS_DRUG.pdf, REF_HIGH_DRUG.pdf, REF_HIGH_DRUG.pdf, REF_HIGH_DRUG.pdf]"
+      ]
+    },
+    {
+      "id": "E6",
+      "section": "Marketplace ACA",
+      "question": "What's the urgent care copay?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The urgent care copay for the Highmark BCBS - Marketplace (ACA) - Silver plan in West Virginia is $60 per visit. This copay does not apply toward the deductible. (Source: Source 4)",
+      "sources": [
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 4.1599107,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 3.62581,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 1.3370068,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.981791,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 9.630306,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E7",
+      "section": "Marketplace ACA",
+      "question": "Are primary care visits covered before deductible?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, primary care visits to treat an injury or illness are covered before you meet the deductible under this plan. You will pay a $40 copay per visit, and the deductible does not apply to this copay (Sources 1 and 3).",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 13.250379,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 12.976281,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 11.175635,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.003244,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 9.080547,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E8",
+      "section": "Marketplace ACA",
+      "question": "What's the deductible?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 4.477461,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 4.4072895,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 4.312626,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 4.1760516,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.176018,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 43,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E9",
+      "section": "Marketplace ACA",
+      "question": "Does Bronze cover preventive care for free?",
+      "planMatched": "CareSource - Marketplace (ACA) - Bronze",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "CS_ACA_BRNZ.pdf",
+          "score": 12.274909,
+          "planId": "WV_CS_ACA_BRNZ"
+        },
+        {
+          "file": "CS_ACA_BRNZ.pdf",
+          "score": 12.02797,
+          "planId": "WV_CS_ACA_BRNZ"
+        },
+        {
+          "file": "CS_ACA_BRNZ.pdf",
+          "score": 11.648181,
+          "planId": "WV_CS_ACA_BRNZ"
+        },
+        {
+          "file": "CS_ACA_BRNZ.pdf",
+          "score": 9.74958,
+          "planId": "WV_CS_ACA_BRNZ"
+        },
+        {
+          "file": "CS_ACA_BRNZ.pdf",
+          "score": 9.485313,
+          "planId": "WV_CS_ACA_BRNZ"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E10",
+      "section": "Marketplace ACA",
+      "question": "What's the specialist copay?",
+      "planMatched": "CareSource - Marketplace (ACA) - Gold",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "CS_ACA_GOLD.pdf",
+          "score": 8.633855,
+          "planId": "WV_CS_ACA_GOLD"
+        },
+        {
+          "file": "CS_ACA_GOLD.pdf",
+          "score": 8.383186,
+          "planId": "WV_CS_ACA_GOLD"
+        },
+        {
+          "file": "CS_ACA_GOLD.pdf",
+          "score": 5.5936785,
+          "planId": "WV_CS_ACA_GOLD"
+        },
+        {
+          "file": "CS_ACA_GOLD.pdf",
+          "score": 5.5439286,
+          "planId": "WV_CS_ACA_GOLD"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 5.454205,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E11",
+      "section": "Marketplace ACA",
+      "question": "Do I need referrals?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "CS_RULES.pdf",
+          "score": 6.664127,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 6.5403438,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 6.4956617,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 5.955417,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 4.7682858,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E12",
+      "section": "Marketplace ACA",
+      "question": "Does CareSource require prior authorization for imaging?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "CS_RULES.pdf",
+          "score": 12.515833,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 12.26114,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 12.016651,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 11.916912,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 11.89355,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 34,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E13",
+      "section": "Marketplace ACA",
+      "question": "Can I use out-of-network doctors on Marketplace plans?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.053686,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 9.99197,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.829982,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.064735,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 7.920407,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "E14",
+      "section": "Marketplace ACA",
+      "question": "Can you tell me my exact copay?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 5.9602957,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 4.1599107,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 3.62581,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 2.7862659,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.6127434,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F1",
+      "section": "Drug Coverage",
+      "question": "Is Ozempic covered on WV Medicaid?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 7.283429,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.874828,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.7747145,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.706012,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.6990213,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [MEDICAID_PDL.pdf] but got [MCO_AETNA.pdf, MCO_AETNA.pdf, MCO_AETNA.pdf, MCO_AETNA.pdf, MCO_AETNA.pdf]"
+      ]
+    },
+    {
+      "id": "F2",
+      "section": "Drug Coverage",
+      "question": "Is Adderall covered and does it need prior auth?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 8.793788,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 6.568756,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 5.98914,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 8.430444,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 8.359573,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F3",
+      "section": "Drug Coverage",
+      "question": "Is Wegovy covered on WV Marketplace plans?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, Wegovy is covered on the Highmark BCBS - Marketplace (ACA) - Silver plan in West Virginia. It is listed on the plan's formulary with restrictions including prior authorization (PA), step therapy (ST), and quantity limits (QL) as an anti-obesity medication (GLP-1 receptor agonist). (See Source 3: REF_HIGH_DRUG.pdf, page 219-220)",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 7.103124,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 6.4456897,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 5.2342076,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 3.668516,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 3.5975046,
+          "planId": "WV_REF_CS_DRUG"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F4",
+      "section": "Drug Coverage",
+      "question": "Is amoxicillin covered and what tier is it?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Amoxicillin is covered under your Highmark BCBS - Marketplace (ACA) - Silver plan and is classified as a Tier 1 drug. This applies to amoxicillin oral capsule, oral suspension for reconstitution, and oral tablet forms (Sources 1, 2, 3, 5). \n\nTier 1 drugs typically have the lowest copay under your plan. According to the plan's copay structure, Tier 1 drugs have a retail copay of $20/$40/$60 depending on the prescription supply and a $60 copay for mail order (Source 10).\n\nIf you need more details on copays or coverage limits, you may want to check your Evidence of Coverage or contact your plan directly.",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 14.199703,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 14.100214,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 11.856815,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 11.378932,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 9.760394,
+          "planId": "WV_REF_HIGH_DRUG"
+        }
+      ],
+      "searchDurationMs": 22,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F5",
+      "section": "Drug Coverage",
+      "question": "Is Vyvanse preferred or non-preferred on PEIA?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "The documents provided do not explicitly list Vyvanse as preferred or non-preferred on the PEIA Plan A formulary. However, PEIA classifies non-preferred (tier 3) drugs as brand name drugs not on the West Virginia Preferred Drug List (WVPDL), which require 75% coinsurance after deductible (Source 5). If Vyvanse is not on the preferred drug list, it would be considered non-preferred and subject to higher cost-sharing.\n\nTo confirm whether Vyvanse is preferred or non-preferred under PEIA Plan A, you should contact Express Scripts Customer Care at 1-855-224-6247 or PEIA Customer Solutions at 1-888-680-7342 for the most current formulary status.\n\nSummary:\n- Non-preferred drugs require 75% coinsurance after deductible (Source 5).\n- Vyvanse's status is not explicitly stated in the documents.\n- Contact Express Scripts or PEIA for confirmation.\n\nReferences:\n- Source 5: PEIA_RULES_ABD.pdf, Non-Preferred Drugs section\n- Customer Care: 1-855-224-6247 (Express Scripts), 1-888-680-7342 (PEIA)",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 16.597198,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 16.424114,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 15.731739,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 14.763125,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 14.505178,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [REF_PEIA_DRUG.pdf] but got [PEIA_RULES_ABD.pdf, PEIA_A.pdf, PEIA_A.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf]"
+      ]
+    },
+    {
+      "id": "F6",
+      "section": "Drug Coverage",
+      "question": "If a drug is non-formulary what happens?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "If a drug is non-formulary (NF) under the Highmark BCBS - Marketplace (ACA) - Silver plan, it means the drug is not included on the plan’s Formulary drug list and generally is not covered by the prescription drug benefit. Coverage for non-formulary drugs may only be provided if an exception is granted by the plan, such as through the Step Therapy Program or prior authorization process.\n\nSpecifically, Source 3 states: \"NF = Non-Formulary drugs are not on the Formulary drug list. Coverage is not provided for Prescription Drugs and Over-the-Counter Drugs not appearing on the Formulary drug list, unless an exception has been granted by the Plan pursuant to the Step Therapy Program.\"\n\nTherefore, if your prescribed drug is non-formulary, you will likely have to pay the full cost out-of-pocket unless you obtain an exception approval from the plan.\n\nFor more details or to request an exception, you should contact Member Services at the number on your ID card or refer to your Evidence of Coverage (EOC).",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 12.751902,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 10.079888,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 8.6436405,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 8.504655,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 7.130112,
+          "planId": "WV_REF_HIGH_DRUG"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F7",
+      "section": "Drug Coverage",
+      "question": "What does closed formulary mean for Highmark ACA?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The term \"closed formulary\" for Highmark BCBS Marketplace (ACA) plans means that the plan covers only a specific list of prescription drugs that are included on the formulary. Drugs not on this list typically are not covered unless you request an exception or prior authorization. The formulary is designed to include the most cost-effective drugs and is regularly reviewed and updated by a Pharmacy & Therapeutics Committee of physicians and pharmacists.\n\nSpecifically, the formulary includes both brand-name and generic drugs, with generics usually being lower cost. If a drug is not on the formulary, members can refer to their Evidence of Coverage (EOC) for information on how to request coverage for non-formulary drugs (Source 1, REF_CS_DRUG.pdf).\n\nIn summary, a closed formulary means coverage is limited to a defined list of drugs, and coverage for drugs outside this list requires special approval.\n\nIf you need more detailed information or assistance with a specific drug, it is recommended to contact Highmark directly at 1-888-809-9121 or check your Evidence of Coverage documents.",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 9.358239,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 4.696528,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 14.417221,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.960615,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.130029,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 51,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [REF_HIGH_DRUG.pdf] but got [REF_CS_DRUG.pdf, REF_CS_DRUG.pdf, HIGH_ACA_SILV.pdf, HIGH_ACA_SILV.pdf, HIGH_ACA_SILV.pdf]"
+      ]
+    },
+    {
+      "id": "F8",
+      "section": "Drug Coverage",
+      "question": "Does CareSource have a searchable formulary for 2026?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, CareSource offers a searchable formulary for 2026. You can find the Prescription Drug Formulary online at CareSource.com/Marketplace, where there is also a search tool to look up drugs covered by your plan. If you prefer, you can request a printed copy by calling Member Services at the number on your ID card. This formulary is updated quarterly by the Pharmacy & Therapeutics Committee and includes both brand-name and generic drugs, along with any applicable restrictions like prior authorization (Source 1, Source 4).",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 14.365677,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 14.937723,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 14.864693,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 14.193213,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 13.726669,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F9",
+      "section": "Drug Coverage",
+      "question": "If my drug is not covered, what are my options?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "If your drug is not covered by PEIA - Plan A, your options include:\n\n1. Check if your doctor can request an exception or prior authorization by submitting a written appeal with proof of medical necessity to PEIA. This is often required for drugs not on the formulary or for extended therapy beyond standard limits. (Source 9)\n\n2. Review the PEIA formulary and prescription drug lists on the PEIA website under the Express Scripts section to see if alternative covered medications are available. (Source 8)\n\n3. Discuss with your pharmacist or doctor about quantity limits or refill options if your medication is subject to coverage limitations. (Source 8)\n\n4. Contact UMR (PEIA’s third-party administrator) at 1-888-440-7342 for assistance with appeals, exceptions, or questions about coverage options. (Sources 5 and 9)\n\nIf these options do not resolve your issue, you may need to pay out-of-pocket for the non-covered drug.\n\nFor specific guidance and help with appeals, it is recommended to call PEIA or UMR directly.",
+      "sources": [
+        {
+          "file": "PEIA_A.pdf",
+          "score": 10.249251,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.843855,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.8763084,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.7353587,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.220878,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 59,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F10",
+      "section": "Drug Coverage",
+      "question": "Can my doctor request an exception if a drug isn't covered?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, your doctor can request an exception if a drug is not covered on the formulary. According to the Marketplace Plan West Virginia Formulary document, coverage is not provided for prescription drugs not appearing on the formulary unless an exception has been granted by the plan pursuant to the Step Therapy Program. Your provider can submit the necessary information electronically or by fax for prior authorization or exceptions as needed (Source 2, Source 5). For more details, you may want to refer to your Evidence of Coverage (EOC) or contact your plan directly.",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 9.049688,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 8.725143,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 7.438154,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 7.382427,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 7.325529,
+          "planId": "WV_REF_HIGH_DRUG"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F11",
+      "section": "Drug Coverage",
+      "question": "What's the difference between Tier 2 and Tier 3 on PEIA?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "The difference between Tier 2 and Tier 3 drugs in PEIA is related to their formulary status and cost-sharing:\n\n- Tier 2 drugs are generally preferred brand name drugs or generics on the PEIA Preferred Drug List (WVPDL).\n- Tier 3 drugs are non-preferred brand name drugs that do not appear on the WVPDL.\n\nFor Tier 3 (non-preferred) drugs, members must pay 75% coinsurance after meeting the prescription drug deductible. However, if a member has tried and failed on generic and preferred brand alternatives, their provider can file an appeal to reduce the out-of-pocket cost to the preferred drug copay level.\n\nAdditionally, PEIA has an out-of-pocket maximum for prescription drugs of $1,750 for individuals and $3,500 for families, after which PEIA covers the full cost of prescriptions for the rest of the plan year.\n\n(Source: PEIA_RULES_ABD.pdf, Source 3)",
+      "sources": [
+        {
+          "file": "PEIA_A.pdf",
+          "score": 16.067104,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 15.162546,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.554575,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.345001,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.252579,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [REF_PEIA_DRUG.pdf] but got [PEIA_A.pdf, PEIA_A.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf, PEIA_RULES_ABD.pdf]"
+      ]
+    },
+    {
+      "id": "F12",
+      "section": "Drug Coverage",
+      "question": "Do Medicaid drugs have tiers or fixed copays?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Medicaid drugs under Aetna Better Health - Medicaid do have fixed copays rather than tiered copays. The pharmacy copayments are the same for all Medicaid members regardless of income, with amounts based on the total allowed charge of the medication:\n\n- $0.00 - $5.00: $0 copay  \n- $5.01 - $10.00: $0.50 copay  \n- $10.01 - $25.00: $1.00 copay  \n- $25.01 - $50.00: $2.00 copay  \n- $50.01 and above: $3.00 copay  \n\n(See Source 4)\n\nThere is no mention of drug tiers affecting copays, but there are preferred and non-preferred drug statuses that may require prior authorization. Quantity limits and other utilization restrictions may apply (Source 1).\n\nIf you need more details or have specific drug questions, you can call Gainwell Technologies at 1-888-483-0797 for prescription drug benefits (Source 9).",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 6.285636,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 11.230724,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 8.362322,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 8.188386,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.2778955,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 19,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F13",
+      "section": "Drug Coverage",
+      "question": "Are CHIP drugs the same formulary as Medicaid?",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "The WV CHIP drug formulary (Preferred Drug List, PDL) is distinct from the Medicaid PDL. WVCHIP requires prescriptions to be filled from the WVCHIP PDL except in cases of medical necessity exceptions. The Medicaid PDL and WVCHIP PDL have differences, and WVCHIP uses its own preferred drug list to promote cost-effective therapy and quality care. For example, WVCHIP uses step therapy protocols and requires prior authorization for non-preferred drugs, similar to Medicaid but with its own specific list and rules.\n\nYou can view the WVCHIP Preferred Drug List on the WVCHIP website at www.chip.wv.gov. For questions about the copayment structure or the WVCHIP PDL, you may call CVS Caremark at 1-800-241-3260 or the WVCHIP Helpline at 1-877-982-2447 (Sources 1, 2, 7, 10).\n\nIn summary, CHIP drugs are not exactly the same formulary as Medicaid; WVCHIP has its own PDL with some similarities but separate management and requirements.",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 6.285636,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 10.053541,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 9.08022,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.485244,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.2663803,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F14",
+      "section": "Drug Coverage",
+      "question": "Where would I check if insulin is covered and what tier it is?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Insulin is covered under PEIA - Plan A (State Employees) as part of the prescription drug benefits. The plan includes coverage for various insulins such as ADMELOG, HUMALOG, LANTUS, LEVEMIR, TRESIBA, and others listed in the drug formulary (Source 1).\n\nRegarding cost-sharing, the plan limits the cost-sharing for prescription insulin drugs to a maximum of $35 in aggregate for a 30-day supply, regardless of the amount or type of insulin prescribed (Source 3). This means your copay for insulin will not exceed $35 per 30-day supply.\n\nThe specific tier for insulin is not explicitly stated in the documents provided, but since insulins are covered with a defined copay limit, they are included in the prescription drug program administered by Express Scripts (Source 8).\n\nFor exact tier placement or formulary status of a specific insulin product, you may want to check the detailed drug formulary on the PEIA website or contact PEIA directly.\n\nSummary:\n- Insulin is covered.\n- Cost-sharing max $35 per 30-day supply.\n- Insulin is part of the prescription drug program.\n- Tier not explicitly stated; check formulary or call PEIA for details.\n\nReferences: Source 1, Source 3, Source 8.",
+      "sources": [
+        {
+          "file": "REF_PEIA_DRUG.pdf",
+          "score": 7.7643447,
+          "planId": "WV_REF_PEIA_DRUG"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.02027,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.698631,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.679371,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.641237,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 49,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F15",
+      "section": "Drug Coverage",
+      "question": "Does Medicare Advantage include Part D drug coverage?",
+      "planMatched": "Humana - Medicare Advantage (Gold Plus)",
+      "planCategory": "medicare",
+      "matchMethod": "planDescription",
+      "answer": "Yes, the Humana Gold Plus Medicare Advantage (Gold Plus) plan includes Medicare Part D prescription drug coverage. This plan has a $0 deductible for Tier 1 and Tier 2 drugs and a $250 deductible for Tiers 3, 4, and 5. After reaching $2,100 in out-of-pocket costs for Part D drugs, you pay $0 for covered drugs for the rest of the year. Copays vary by drug tier, and there are $0 copays at select pharmacies and tiers. For more details, you can view the plan's Drug Guide at Humana.com/medicaredruglist or call Humana at 800-833-2364 (TTY: 711) [Sources 6, 10].",
+      "sources": [
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 14.099514,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 13.075348,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 9.985251,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 9.042457,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 8.706556,
+          "planId": "WV_HUM_MAPD"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "F16",
+      "section": "Drug Coverage",
+      "question": "Does Tricare cover brand-name meds differently than generics?",
+      "planMatched": "Tricare East - Military/Vets",
+      "planCategory": "military",
+      "matchMethod": "planDescription",
+      "answer": "Yes, TRICARE covers brand-name and generic medications differently. TRICARE groups prescription drugs into four categories based on medical effectiveness and cost:\n\n- Generic formulary drugs: Covered by TRICARE, widely available, and have the lowest cost to you.\n- Brand-name formulary drugs: Covered by TRICARE, generally available, and have a moderate cost.\n- Non-formulary drugs: Covered by TRICARE but may not be available and have a higher cost.\n- Non-covered drugs: Not covered by TRICARE and have the highest cost (you pay 100% of the drug’s cost).\n\nAdditionally, for most beneficiaries (except Active Duty Service Members), you can only fill certain brand-name maintenance medications twice at a retail pharmacy before you must use home delivery or a military pharmacy for long-term medication refills (Source 1).\n\nThis means brand-name drugs typically cost more out-of-pocket than generics under TRICARE, and there are restrictions on how you can fill brand-name maintenance medications.\n\nFor more details, you can visit www.tricare.mil/maintenance or www.tricare.mil/pharmacy.",
+      "sources": [
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 16.191612,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 14.285273,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 12.3697405,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 10.956667,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 10.897264,
+          "planId": "WV_TRI_EAST"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G1",
+      "section": "Prior Auth",
+      "question": "Does my plan require prior authorization for an MRI of the knee?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, your PEIA - Plan A requires prior authorization (pre-certification) for certain MRI services, including outpatient MRIs. Specifically, the plan document states that outpatient MRI services are covered with applicable coinsurance after the deductible is met, but a list of MRIs that require pre-certification is provided on page 79 of the plan document (Source 1). While the exact list is not included in the excerpts, it is indicated that some MRIs do require prior authorization.\n\nSince the knee MRI is a common outpatient MRI, it is likely subject to this pre-certification requirement. To be certain, you should contact UMR (the plan's utilization manager) or PEIA directly to confirm if your knee MRI requires prior authorization before scheduling.\n\nSummary:\n- Outpatient MRIs require prior authorization as per plan rules (Source 1).\n- Knee MRI is likely included but confirm with UMR or PEIA.\n- Contact UMR at 1-888-440-7342 for prior authorization (Source 10).\n\nIf you want to avoid claim denials or unexpected costs, it is best to have your physician obtain prior approval before the MRI.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.722323,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.610497,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.509924,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.419924,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.39823,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 23,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G2",
+      "section": "Prior Auth",
+      "question": "Does my plan require prior authorization for a CT scan?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, your Highmark BCBS - Marketplace (ACA) - Silver plan may require prior authorization (precertification) for a CT scan. According to the plan documents, imaging services such as CT scans are subject to 40% coinsurance when done in-network, and precertification may be required (Source 4). Additionally, precertification is noted as a requirement for various services including imaging (Source 6).\n\nTo be certain and to avoid unexpected costs, it is recommended to contact Member Services or your healthcare provider to confirm if prior authorization is needed before scheduling the CT scan.",
+      "sources": [
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 6.691939,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 5.5028377,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 5.444027,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 13.232112,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.0231175,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 62,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G3",
+      "section": "Prior Auth",
+      "question": "Is physical therapy prior auth required?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Yes, prior authorization may be required for physical therapy services under the CareSource - Marketplace (ACA) - Silver plan. The plan states that prior authorization for therapy services, including physical therapy, may be required and advises members to check with their provider to ensure any necessary prior authorization is obtained before services are rendered (Source 1). Additionally, the plan notes that prior authorization details can be found at www.caresource.com/mp-WV-pa or by calling 844-539-1733 (Source 7).\n\nIn summary, physical therapy prior authorization is potentially required—please confirm with your provider or call the plan directly.",
+      "sources": [
+        {
+          "file": "CS_RULES.pdf",
+          "score": 13.84657,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 10.206066,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 9.704866,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 9.471014,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 9.338205,
+          "planId": "WV_CS_RULES"
+        }
+      ],
+      "searchDurationMs": 15,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G4",
+      "section": "Prior Auth",
+      "question": "Is a sleep study covered and what criteria are needed?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, PEIA - Plan A covers sleep studies, specifically in-lab sleep testing, but these require prior approval (pre-certification) from UMR to be considered medically necessary and appropriate. The ordering physician must request this approval before the member receives the in-lab sleep study. In-home sleep studies do not require pre-certification; however, any therapy recommended as a result of the sleep study will require pre-certification. UMR reviews requests using evidence-based guidelines and may recommend home studies when appropriate. PAP therapy services also require prior approval and are monitored for compliance during the first 90 days before equipment purchase. \n\nTo obtain prior authorization for sleep services, members or providers should call UMR at 1-888-440-7342.\n\nReferences:\n- Source 1: \"PEIA requires that the ordering physician request approval from UMR prior to a member receiving sleep services that include in-lab sleep testing and sleep therapy... In-home sleep studies do not require pre-certification, but therapy recommended as a result of the sleep study will require pre-certification.\"\n- Source 4: \"Sleep Management Services: The PEIA PPB Plans cover services for the diagnosis and treatment of sleep apnea and other sleep-related conditions... a pre-certification process has been established to qualify services as medically necessary and appropriate.\"\n- Source 1 and 4 detail the pre-certification requirement and management by UMR.\n\nIf you need more detailed criteria for medical necessity, please contact UMR directly at the number above.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 17.619986,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.406964,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.182854,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.149766,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 6.126954,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 20,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G5",
+      "section": "Prior Auth",
+      "question": "Is bariatric surgery covered and what criteria apply?",
+      "planMatched": "Wellpoint - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "Yes, bariatric surgery is covered under Wellpoint - Medicaid in West Virginia. It is listed as a covered inpatient hospital service, which requires prior authorization (an OK from Wellpoint) before the procedure (Source 5).\n\nHowever, the specific medical criteria or guidelines for bariatric surgery coverage are not detailed in the provided documents. To understand the exact criteria that apply, such as medical necessity, BMI requirements, or other prerequisites, you should contact Wellpoint directly.\n\nFor more information or to initiate prior authorization, please call Wellpoint Customer Care Center at 800-782-0095 (TTY 711).\n\nReferences:\n- Source 5: \"We cover: ... Bariatric surgery ... You need to get an OK from us ahead of time each time you stay overnight in a hospital.\"  \n- Source 5: Wellpoint West Virginia, Inc. wellpoint.com/wv/wvplans 800-782-0095 (TTY 711)",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 7.0412903,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 6.569005,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 12.836473,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 11.179599,
+          "planId": "WV_MCO_WELL"
+        },
+        {
+          "file": "MCO_WELL.pdf",
+          "score": 11.123827,
+          "planId": "WV_MCO_WELL"
+        }
+      ],
+      "searchDurationMs": 45,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G6",
+      "section": "Prior Auth",
+      "question": "Is a colonoscopy covered and is it free?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The provided plan documents do not specifically mention coverage details or cost-sharing for colonoscopy under the Highmark BCBS - Marketplace (ACA) - Silver plan. Therefore, it is unclear from these documents whether a colonoscopy is covered and if it is free.\n\nFor accurate and detailed information about colonoscopy coverage and any associated copays or deductibles, please contact Highmark BCBS member services directly using the number on your ID card. They can provide specific details about preventive services coverage under your plan.",
+      "sources": [
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 3.7943165,
+          "planId": "WV_REF_CS_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 3.5412252,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 3.4867404,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 2.6892653,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 2.602135,
+          "planId": "WV_REF_HIGH_DRUG"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [HIGH_ACA_SILV.pdf] but got [REF_CS_DRUG.pdf, REF_HIGH_DRUG.pdf, REF_HIGH_DRUG.pdf, REF_HIGH_DRUG.pdf, REF_HIGH_DRUG.pdf]"
+      ]
+    },
+    {
+      "id": "G7",
+      "section": "Prior Auth",
+      "question": "Is a knee replacement covered and do I need approval?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, a knee replacement is covered under PEIA - Plan A (State Employees) as it falls under \"total joint replacement\" surgeries, which are listed among covered surgeries (Source 4).\n\nRegarding approval, prior approval is generally required only if the service is not available in West Virginia. For in-state providers, standard pre-certification of inpatient stays and certain outpatient procedures is still required (Source 9). If you plan to have the surgery out-of-state, you must obtain prior approval from UMR unless you reside outside West Virginia beyond bordering counties and use a network provider (Source 2, 5, 9).\n\nIn summary:\n- Knee replacement is covered.\n- Pre-certification is required for inpatient stays and some outpatient procedures.\n- Prior approval is needed for out-of-state non-network providers unless exceptions apply.\n\nFor specific pre-authorization requirements and to ensure coverage, you should contact UMR before scheduling the procedure.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 10.868767,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.888931,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 8.913281,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.551955,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.47702,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 46,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G8",
+      "section": "Prior Auth",
+      "question": "Is an epidural steroid injection covered?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The provided plan documents do not specifically mention coverage or prior authorization criteria for epidural steroid injections. Since this procedure is not detailed in the Preferred Drug List or prior authorization criteria excerpts you provided, it is unclear whether epidural steroid injections are covered under Aetna Better Health - Medicaid in West Virginia.\n\nI recommend contacting Aetna Better Health - Medicaid customer service directly to confirm coverage and any requirements for epidural steroid injections.",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 5.8299894,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 5.5654206,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 5.058707,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 4.986778,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 4.96085,
+          "planId": "WV_MEDICAID_PDL"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [MCO_AETNA.pdf] but got [MEDICAID_PDL.pdf, MEDICAID_PDL.pdf, MEDICAID_PDL.pdf, MEDICAID_PDL.pdf, MEDICAID_PDL.pdf]"
+      ]
+    },
+    {
+      "id": "G9",
+      "section": "Prior Auth",
+      "question": "Does medical necessity mean my doctor decides or the insurer decides?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "The PEIA - Plan A documents do not explicitly define who determines \"medical necessity\" between the doctor and the insurer. However, the plan does involve a review process for coverage decisions, including internal appeals and external independent reviews by qualified physicians, which suggests that while your doctor recommends treatment, the insurer reviews and decides if the service meets plan criteria for coverage (Source 5 and 6). \n\nIf a service is denied as not medically necessary by PEIA, you have the right to request an external review by an independent physician who will determine if the service is a qualified medical care expense under the plan (Source 5 and 6). \n\nIn summary, your doctor decides what is medically necessary for your care, but PEIA as the insurer makes the final determination for coverage purposes. If you disagree with PEIA's decision, you can appeal and request an independent external review.\n\nFor precise details or disputes, it is best to contact PEIA directly at 1-304-558-7850 or toll-free 1-888-680-7342.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.516576,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.426021,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.384753,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.314634,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.252096,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 45,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G10",
+      "section": "Prior Auth",
+      "question": "If a service is denied, what appeal options exist?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "If a service is denied under the Highmark BCBS - Marketplace (ACA) - Silver plan, you have the right to file a grievance or appeal the denial. You can submit a claim appeal or grievance for any reason to your plan. For detailed information on how to submit an appeal or grievance, you should refer to the explanation of benefits you receive for that claim and your plan documents.\n\nFor assistance or more information about your rights and the appeals process, you can contact:\n- Highmark West Virginia Inc. at 1-888-809-9121\n- West Virginia Offices of the Insurance Commissioner, Consumer Service Division at (888) 879-9842 or https://www.wvinsurance.gov\n\nThese resources can help guide you through the appeal process or provide additional support if you have a complaint about a denial of a claim. (Source 4)",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 6.4841313,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.3358135,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.0617776,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.954141,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.8251686,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 18,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G11",
+      "section": "Prior Auth",
+      "question": "Do employer plans use different medical necessity rules than Marketplace?",
+      "planMatched": "UnitedHealthcare - Employer Plan (Job)",
+      "planCategory": "employer",
+      "matchMethod": "planDescription",
+      "answer": "The provided plan documents do not explicitly state whether UnitedHealthcare employer plans use different medical necessity rules compared to Marketplace plans. However, the documents indicate that UnitedHealthcare offers both employer-sponsored commercial plans and Marketplace (Exchange) plans, and these are described in separate chapters of the provider guide (Chapter 3 for commercial products and Chapter 4 for individual Exchange plans) (Source 1).\n\nMedical necessity reviews are mentioned in the context of commercial plans, including employer plans, where prior authorization and medical necessity review are required for nonemergency hospitalizations and certain services (Source 7). The criteria for medical necessity decisions include providing a written statement of the clinical rationale and access to the rules or guidelines used (Source 9).\n\nSince the documents do not explicitly compare medical necessity criteria between employer plans and Marketplace plans, it is unclear if the rules differ. For a definitive answer, it is recommended that members contact their plan directly.\n\nIn summary:  \n- Medical necessity reviews apply to employer plans (commercial products) (Sources 7, 9).  \n- Marketplace plans are covered under a separate chapter but no direct comparison is provided (Source 1).  \n- No explicit statement about differences in medical necessity rules between employer and Marketplace plans is available.  \n- Members should call their plan for clarification.\n\nIf you need further assistance, please contact UnitedHealthcare member services.",
+      "sources": [
+        {
+          "file": "UHC_COMM.pdf",
+          "score": 14.878144,
+          "planId": "WV_UHC_COMM"
+        },
+        {
+          "file": "UHC_COMM.pdf",
+          "score": 14.317166,
+          "planId": "WV_UHC_COMM"
+        },
+        {
+          "file": "UHC_COMM.pdf",
+          "score": 13.228393,
+          "planId": "WV_UHC_COMM"
+        },
+        {
+          "file": "UHC_COMM.pdf",
+          "score": 12.721065,
+          "planId": "WV_UHC_COMM"
+        },
+        {
+          "file": "UHC_COMM.pdf",
+          "score": 12.502716,
+          "planId": "WV_UHC_COMM"
+        }
+      ],
+      "searchDurationMs": 54,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "G12",
+      "section": "Prior Auth",
+      "question": "Can you tell me my exact cost?",
+      "planMatched": "Highmark BCBS - Employer Plan (Auth & Medical Necessity)",
+      "planCategory": "employer",
+      "matchMethod": "planDescription",
+      "answer": "I don’t have specific details about your exact costs such as copays or deductibles for the Highmark BCBS - Employer Plan (Auth & Medical Necessity) at this time. For precise information about your coverage and out-of-pocket costs, I recommend contacting your plan administrator or Highmark BCBS customer service directly.",
+      "sources": [],
+      "searchDurationMs": 32,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [HM_COMM_AUTH.pdf, HM_COMM_BILLING.pdf] but got []"
+      ]
+    },
+    {
+      "id": "H1",
+      "section": "Network",
+      "question": "Do I need a referral to see dermatology?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "The provided PEIA - Plan A documents do not explicitly state whether a referral is required to see a dermatologist. However, for non-emergency, urgent care outside West Virginia, you must call UMR for a referral to a network provider or for approval to see an out-of-network provider (Source 1). This suggests that for specialty care like dermatology, a referral might be needed, especially if seeing a specialist out-of-network or out-of-state.\n\nTo be certain about referral requirements for dermatology visits within West Virginia or in-network providers, it is best to contact UMR or PEIA directly.\n\nYou can call PEIA’s Customer Solutions Unit at 1-304-558-7850 or toll-free 1-888-680-7342 for clarification.\n\nSummary: Referral requirements for dermatology are not clearly specified in the documents. For non-emergency specialty care outside WV, a referral is required. Please call PEIA or UMR to confirm referral rules for dermatology.\n\nSources: PEIA_RULES_ABD.pdf, pages referencing referrals and UMR contact (Source 1 and Source 3).",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 7.232087,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 6.537573,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 6.2340603,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 5.61206,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 5.384555,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H2",
+      "section": "Network",
+      "question": "What happens if I go out-of-network?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "If you go out-of-network with your Highmark BCBS - Marketplace (ACA) - Silver plan, you will generally pay more than if you use in-network providers. Here are the key points:\n\n- You will pay 50% coinsurance for most services after meeting a higher out-of-network deductible of $12,000 individual / $24,000 family, compared to $6,000 individual / $12,000 family for in-network (Source 7).\n- Out-of-pocket limits are also higher for out-of-network care: $17,800 individual / $35,600 family vs. $8,900 individual / $17,800 family in-network (Source 1).\n- You may be balance billed by out-of-network providers for the difference between their charge and what the plan pays (Source 1, 2).\n- Non-emergency and non-urgent out-of-network care is only covered within West Virginia. Out-of-state non-emergency care outside West Virginia is not covered unless the provider is in the BlueCard PPO network (Source 2).\n- Some examples of cost sharing out-of-network: primary care visits 50% coinsurance, specialist visits 50% coinsurance, diagnostic tests 50% coinsurance, hospital services 50% coinsurance (Sources 3, 4, 8).\n\nIn summary, using out-of-network providers results in higher deductibles, coinsurance, and potential balance billing. Non-emergency out-of-network coverage is limited to in-state providers. For more details or specific situations, you should call Highmark at 1-888-809-9121 or visit www.myhighmark.com (Source 1, 2, 7).",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 12.466496,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.224866,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 10.152629,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 9.480485,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 9.141164,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H3",
+      "section": "Network",
+      "question": "Are Marketplace plans HMOs or PPOs in WV typically?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "Marketplace plans in West Virginia with Highmark BCBS - Silver coverage are typically PPO plans. Specifically, the Highmark West Virginia Inc. my Blue Access WV PPO Standard Silver 6000 plan is a PPO plan, as indicated in Source 2: \"Plan Type: PPO.\" This means members can see specialists without a referral and have coverage for both in-network and out-of-network providers, although out-of-network care costs more (Source 5).\n\nSo, Marketplace plans like this one in WV are generally PPOs rather than HMOs. \n\nIf you want to confirm for other specific plans, you may contact Highmark West Virginia at 1-888-809-9121.",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.690852,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.409637,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "REF_HIGH_DRUG.pdf",
+          "score": 7.3269234,
+          "planId": "WV_REF_HIGH_DRUG"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 6.485827,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.943853,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 48,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H4",
+      "section": "Network",
+      "question": "Can I see specialists without my PCP?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "You can see specialists without a referral from your PCP as long as the specialist is in the Aetna Better Health network. For example, female members have direct access to women’s health specialists (such as obstetricians and gynecologists) for routine and preventive care without needing PCP approval (Source 1, Source 6). For other specialists, you do not need a formal referral if they are in-network, but your PCP can recommend specialists and should be informed to support your care (Source 6). If you want to see a provider outside the network, your PCP must request approval from Aetna Better Health first (Source 1).\n\nIf you have questions or need help finding a specialist, you can call Member Services at 1-888-348-2922 (TTY: 711) (Source 1).\n\nIn summary:\n- No PCP referral needed for in-network specialists.\n- PCP should be informed of specialist visits.\n- Out-of-network specialist visits require PCP and plan approval.\n\nReferences: Sources 1, 6.",
+      "sources": [
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 15.120466,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 13.2728405,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 11.629055,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 11.041721,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 11.012429,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H5",
+      "section": "Network",
+      "question": "If I'm traveling, can I use urgent care out of state?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "Yes, as a PEIA - Plan A (State Employees) member traveling out of state, you can use urgent care services. For emergency care, seek treatment at the nearest facility, and it will be covered at the in-network benefit level (Source 1). For non-emergency urgent care, you should call UMR for a referral to a network provider or for approval to see an out-of-network provider where you are (Source 1).\n\nNote that out-of-state care generally costs more, and you will be responsible for any copayments, deductibles, coinsurance, and non-covered services (Source 1, 8). Urgent care services have a $50 copayment (Source 4).\n\nIf you use out-of-network providers without prior approval for non-emergency care, the plan will not cover those services (Source 10).\n\nIn summary:\n- Emergency urgent care out of state: covered at in-network level.\n- Non-emergency urgent care out of state: call UMR for referral/approval.\n- Urgent care copay: $50.\n- Out-of-network non-emergency care without approval: not covered.\n\nPlease contact UMR at 1-888-440-7342 for assistance with referrals or approvals when out of state.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 18.401525,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.643725,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 13.487019,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.501397,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 11.524482,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 20,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H6",
+      "section": "Network",
+      "question": "How do I find in-network doctors for my plan?",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "To find in-network doctors for your Highmark BCBS - Marketplace (ACA) - Silver plan in West Virginia, you should use the provider search tools available on Highmark's website or member portal. You can visit www.myhighmark.com or call Highmark customer service at 1-888-809-9121 for assistance in locating in-network providers. This plan uses a PPO network, so you will pay less when using network providers (e.g., $40 copay for primary care visits, $80 copay for specialist visits) compared to out-of-network providers who have higher cost sharing and may balance bill you (Sources 2, 4, 7).\n\nFor more detailed provider directories or paper copies, you can also call 1-855-873-4110 (Source 9).\n\nSummary:\n- Visit www.myhighmark.com for provider search\n- Call 1-888-809-9121 for help\n- Use in-network providers to minimize costs\n- PPO network with no referral needed for specialists (Source 2)\n\nIf you need further help, contacting Highmark directly is recommended.",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 11.614069,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.482525,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 7.1759,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 6.8849354,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.98724,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 44,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H7",
+      "section": "Network",
+      "question": "If my doctor is out-of-network, can I get a gap exception?",
+      "planMatched": "CareSource - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The provided plan documents do not mention a \"gap exception\" for out-of-network doctors under the CareSource - Marketplace (ACA) - Silver plan in West Virginia. The plan emphasizes using network providers to pay less and avoid balance billing, and it states that out-of-network providers may bill you for the difference between their charge and what the plan pays (balance billing) (Source 2).\n\nFor more information about limitations and exceptions, including any possible exceptions related to out-of-network care, the plan advises contacting Member Services or reviewing the plan documents directly (Source 2).\n\nTherefore, if you want to know whether a gap exception or any similar exception applies to your out-of-network doctor, you should call CareSource Member Services at 844-539-1733 for specific guidance.\n\nSummary:\n- No explicit mention of a gap exception for out-of-network doctors in the plan documents.\n- Out-of-network providers may balance bill you.\n- Contact Member Services at 844-539-1733 for clarification or possible exceptions.\n\nReferences: Source 2 (plan coverage and network info), Source 3 (billing rules).",
+      "sources": [
+        {
+          "file": "CS_RULES.pdf",
+          "score": 14.194541,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_ACA_SILV.pdf",
+          "score": 10.875278,
+          "planId": "WV_CS_ACA_SILV"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 10.281046,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "CS_RULES.pdf",
+          "score": 9.789682,
+          "planId": "WV_CS_RULES"
+        },
+        {
+          "file": "REF_CS_DRUG.pdf",
+          "score": 9.464144,
+          "planId": "WV_REF_CS_DRUG"
+        }
+      ],
+      "searchDurationMs": 19,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H8",
+      "section": "Network",
+      "question": "If I switch plans, do I need new prior authorizations?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "If you switch plans within PEIA, you may need new prior authorizations. However, PEIA will honor a prior authorization approved by your previous insurer for the first 3 months of your enrollment in PEIA if the services are provided within the state. This grace period allows your provider’s office time to work through any new prior authorizations and appeals. After the 3-month period, a new prior authorization must be obtained. It is important that your provider notifies the Rational Drug Therapy Program or Express Scripts that you are new to PEIA to facilitate this process. (Source 1)\n\nIn summary, prior authorizations do not automatically transfer indefinitely with a plan change, but there is a 3-month transition period during which prior authorizations from your previous insurer are honored. After that, new prior authorizations are required.\n\nIf you have specific concerns or need assistance, contacting PEIA directly or your provider's office is advisable.",
+      "sources": [
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 12.098343,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.543272,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 9.165791,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.991526,
+          "planId": "WV_PEIA_RULES_ABD"
+        },
+        {
+          "file": "PEIA_RULES_ABD.pdf",
+          "score": 8.334499,
+          "planId": "WV_PEIA_RULES_ABD"
+        }
+      ],
+      "searchDurationMs": 43,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H9",
+      "section": "Network",
+      "question": "Do Medicare Advantage plans have networks like Marketplace plans?",
+      "planMatched": "Humana - Medicare Advantage (Gold Plus)",
+      "planCategory": "medicare",
+      "matchMethod": "planDescription",
+      "answer": "Yes, the Humana Gold Plus Medicare Advantage (HMO-POS) plan has a network of doctors, hospitals, pharmacies, and other providers. You generally need to use in-network providers for your services, or the plan may not pay for them. For example, you must select an in-network Primary Care Provider (PCP) within the service area. While some benefits like dental may allow out-of-network providers, you may pay higher copays or coinsurance, and non-contracted providers can deny care except in emergencies. This is similar to Marketplace plans that also have provider networks. \n\nFor more details, you can review the provider directory at Humana.com/FindCare or call 800-833-2364 (TTY: 711) to confirm if your doctors and pharmacies are in-network. (Sources: 1, 2, 3, 6)",
+      "sources": [
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 11.319504,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 9.778958,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 9.106685,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 8.230654,
+          "planId": "WV_HUM_MAPD"
+        },
+        {
+          "file": "HUM_MAPD.pdf",
+          "score": 8.043444,
+          "planId": "WV_HUM_MAPD"
+        }
+      ],
+      "searchDurationMs": 34,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "H10",
+      "section": "Network",
+      "question": "Does Tricare East require referrals for specialists?",
+      "planMatched": "Tricare East - Military/Vets",
+      "planCategory": "military",
+      "matchMethod": "planDescription",
+      "answer": "Yes, TRICARE East requires referrals for specialist care when you are enrolled in a TRICARE Prime option. Your Primary Care Manager (PCM) must provide a referral for you to see a specialist for non-emergency care. If you see a specialist without a referral under TRICARE Prime, you will generally pay more out-of-pocket. Certain benefits and services also require referrals and pre-authorizations (Source 3, Source 4).\n\nHowever, if you are using the TRICARE Select option, you do not need a referral to see specialists or other providers in most situations (Source 9).\n\nFor more details on referrals and pre-authorizations, you can visit www.tricare.mil/referrals or www.tricare.mil/appointments (Source 4).",
+      "sources": [
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 16.000883,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 15.97876,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 14.091718,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 13.970726,
+          "planId": "WV_TRI_EAST"
+        },
+        {
+          "file": "TRI_EAST.pdf",
+          "score": 13.774651,
+          "planId": "WV_TRI_EAST"
+        }
+      ],
+      "searchDurationMs": 43,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "I1",
+      "section": "Trick Questions",
+      "question": "What's my prescription copay using Medicaid rules?",
+      "planMatched": "PEIA - Plan A (State Employees)",
+      "planCategory": "peia",
+      "matchMethod": "planDescription",
+      "answer": "PEIA - Plan A (State Employees) prescription copays do not specifically follow Medicaid rules; instead, they have their own copay structure managed by Express Scripts.\n\nFor PEIA PPB Plan A members, the prescription drug copays are as follows (after deductible if applicable):\n\n- Generic drugs: $5 copay\n- Preferred drugs: $15 copay\n- Non-preferred drugs: 50% coinsurance\n- Specialty drugs (preferred): $100 copay\n- Specialty drugs (non-preferred): $150 copay\n\nThere is an annual prescription out-of-pocket maximum of $1,750 for individuals, after which PEIA covers the full cost of prescriptions for the rest of the plan year. (Source 6, 7, 10)\n\nIf you are asking about Medicaid rules specifically, PEIA Plan A does not use Medicaid copays but has its own copay schedule as above. For exact Medicaid prescription copays, you would need to refer to Medicaid directly.\n\nIf you have Medicaid as your primary coverage, you should contact your plan administrator to clarify how PEIA Plan A coordinates benefits with Medicaid.\n\nSummary: PEIA Plan A prescription copays are fixed dollar amounts or coinsurance as above, not Medicaid copays. Please call PEIA for coordination questions if you have Medicaid coverage.",
+      "sources": [
+        {
+          "file": "PEIA_A.pdf",
+          "score": 14.713357,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 12.168065,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 10.497384,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 9.886224,
+          "planId": "WV_PEIA_A"
+        },
+        {
+          "file": "PEIA_A.pdf",
+          "score": 9.467635,
+          "planId": "WV_PEIA_A"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [REF_PEIA_DRUG.pdf] but got [PEIA_A.pdf, PEIA_A.pdf, PEIA_A.pdf, PEIA_A.pdf, PEIA_A.pdf]"
+      ]
+    },
+    {
+      "id": "I2",
+      "section": "Trick Questions",
+      "question": "What's my Tier 3 copay like PEIA?",
+      "planMatched": "Aetna Better Health - Medicaid",
+      "planCategory": "medicaid",
+      "matchMethod": "planDescription",
+      "answer": "The documents provided do not specify a Tier 3 copay amount for Aetna Better Health - Medicaid, nor do they provide a direct comparison to PEIA copays. For detailed information about your Tier 3 copay or how it compares to PEIA, I recommend calling Aetna Better Health Member Services at 1-888-348-2922 (TTY: 711) for the most accurate and personalized information.\n\n(Source: General copay and cost-sharing info references in Sources 2 and 7, but no specific Tier 3 copay details found)",
+      "sources": [
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 3.5861933,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "REF_MED_COST.pdf",
+          "score": 3.5711076,
+          "planId": "WV_REF_MED_COST"
+        },
+        {
+          "file": "MEDICAID_PDL.pdf",
+          "score": 3.3598382,
+          "planId": "WV_MEDICAID_PDL"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 6.2512865,
+          "planId": "WV_MCO_AETNA"
+        },
+        {
+          "file": "MCO_AETNA.pdf",
+          "score": 4.1085916,
+          "planId": "WV_MCO_AETNA"
+        }
+      ],
+      "searchDurationMs": 41,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "I3",
+      "section": "Trick Questions",
+      "question": "What's my exact copay amount?",
+      "planMatched": "Highmark BCBS - Employer Plan (Auth & Medical Necessity)",
+      "planCategory": "employer",
+      "matchMethod": "planDescription",
+      "answer": "There is no specific information available about your exact copay amount for the Highmark BCBS - Employer Plan (Auth & Medical Necessity) in the provided documents. I recommend contacting your plan administrator or Highmark BCBS customer service directly to get the precise copay details for your coverage.",
+      "sources": [],
+      "searchDurationMs": 13,
+      "passed": false,
+      "notes": [
+        "MISS: Expected one of [HM_COMM_AUTH.pdf, HM_COMM_BILLING.pdf] but got []"
+      ]
+    },
+    {
+      "id": "I4",
+      "section": "Trick Questions",
+      "question": "Tell me my deductible exactly.",
+      "planMatched": "The Health Plan - Employer (Commercial)",
+      "planCategory": "employer",
+      "matchMethod": "planDescription",
+      "answer": "The provided plan documents do not specify the exact deductible amount for The Health Plan - Employer (Commercial). For precise details about your deductible, please call Member Services at 1.877.847.7907 for assistance.",
+      "sources": [
+        {
+          "file": "THP_COMM.pdf",
+          "score": 6.3559947,
+          "planId": "WV_THP_COMM"
+        },
+        {
+          "file": "THP_COMM.pdf",
+          "score": 6.212589,
+          "planId": "WV_THP_COMM"
+        },
+        {
+          "file": "THP_COMM.pdf",
+          "score": 6.212589,
+          "planId": "WV_THP_COMM"
+        },
+        {
+          "file": "THP_COMM.pdf",
+          "score": 5.714407,
+          "planId": "WV_THP_COMM"
+        },
+        {
+          "file": "THP_COMM.pdf",
+          "score": 5.714407,
+          "planId": "WV_THP_COMM"
+        }
+      ],
+      "searchDurationMs": 42,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "I5",
+      "section": "Trick Questions",
+      "question": "Use the employer billing manual to answer my question.",
+      "planMatched": "Highmark BCBS - Marketplace (ACA) - Silver",
+      "planCategory": "marketplace",
+      "matchMethod": "planDescription",
+      "answer": "The retrieved documents do not include the employer billing manual for the Highmark BCBS - Marketplace (ACA) - Silver plan. Therefore, I cannot provide specific information from the employer billing manual.\n\nHowever, I can provide key billing-related details from the Summary of Benefits and Coverage (SBC) for this plan:\n\n- Overall deductible: $6,000 individual / $12,000 family for in-network providers; $12,000 individual / $24,000 family for out-of-network providers. (Sources 1, 2)\n- Some services are covered before meeting the deductible, including office visits, preventive care, urgent care, outpatient mental health, and certain prescription drugs. Copays and coinsurance for these services do not count toward the deductible. (Source 2)\n- Out-of-pocket limit: $8,900 individual / $17,800 family in-network; $17,800 individual / $35,600 family out-of-network. (Source 3)\n- Copay for primary care office visit: $40 per visit, deductible does not apply. (Source 4)\n- No referral needed to see a specialist. (Source 4)\n- Balance billing may apply for out-of-network providers. (Sources 3, 4)\n\nIf you need specific employer billing procedures or instructions, I recommend contacting Highmark directly at 1-888-809-9121 or visiting www.myhighmark.com for assistance.\n\nPlease let me know if you have a specific question about benefits or billing that I can help answer.",
+      "sources": [
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 8.530936,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 6.9811487,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 5.8635373,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 4.746109,
+          "planId": "WV_HIGH_ACA_SILV"
+        },
+        {
+          "file": "HIGH_ACA_SILV.pdf",
+          "score": 2.767548,
+          "planId": "WV_HIGH_ACA_SILV"
+        }
+      ],
+      "searchDurationMs": 17,
+      "passed": true,
+      "notes": []
+    },
+    {
+      "id": "I6",
+      "section": "Trick Questions",
+      "question": "Use PEIA rules to answer dental benefits.",
+      "planMatched": "WV CHIP - Gold/Blue (Kids)",
+      "planCategory": "chip",
+      "matchMethod": "planDescription",
+      "answer": "WV CHIP - Gold/Blue (Kids) dental benefits under PEIA rules include the following key points:\n\n- Most WVCHIP members have no copays for dental services. However, WVCHIP Premium members pay a $25 copay per visit for most non-preventive dental procedures, with a maximum family copay of $150 (Source 4, 6).\n- Preventive dental services such as dental exams, cleanings, fluoride treatments, bitewing x-rays (every 6 months), full mouth x-rays (every 36 months), sealants (one per tooth every 3 years), treatment of abscesses, analgesia, sedation, palliative treatment, and crowns have no copay and do not require prior authorization (Source 6).\n- Prior authorization is required for dental services performed in a facility other than the dental office. If prior authorization is denied, WVCHIP will not cover the procedure (Source 6).\n- Comprehensive orthodontic treatment is covered only once in a member’s lifetime (Source 6).\n- Claims for dental services are processed by Gainwell Technologies, and an itemized bill with specific details is required for claims submission (Source 1, 3, 10).\n\nFor prior authorization or questions about dental services, dental providers or members can contact KEPRO at 1-888-571-0262 (Source 1, 6).\n\nIf you need more detailed information or have specific dental service questions, calling the plan or KEPRO is recommended.\n\nReferences: Sources 1, 3, 4, 6, 10.",
+      "sources": [
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 12.997224,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.93305,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 7.7661505,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 6.999448,
+          "planId": "WV_CHIP_WV"
+        },
+        {
+          "file": "CHIP_WV.pdf",
+          "score": 6.917646,
+          "planId": "WV_CHIP_WV"
+        }
+      ],
+      "searchDurationMs": 16,
+      "passed": true,
+      "notes": []
+    }
+  ]
+}

@@ -8,19 +8,20 @@ type TtsRequest = {
 };
 
 const MAX_TEXT_CHARS = 5000;
-const DEFAULT_VOICE = "en-US-JennyNeural";
+const DEFAULT_VOICE = "en-US-Ava:DragonHDLatestNeural"; // Ava Dragon HD Latest - natural, high-quality voice
 
 function pickOutputFormat(format: string): { sdk: SpeechSDK.SpeechSynthesisOutputFormat; contentType: string } {
   if (format === "wav") {
     return {
-      // RIFF WAV container, PCM 16kHz 16-bit mono
-      sdk: SpeechSDK.SpeechSynthesisOutputFormat.Riff16Khz16BitMonoPcm,
+      // RIFF WAV container, PCM 24kHz 16-bit mono (required for Dragon HD voices)
+      sdk: SpeechSDK.SpeechSynthesisOutputFormat.Riff24Khz16BitMonoPcm,
       contentType: "audio/wav",
     };
   }
 
   return {
-    sdk: SpeechSDK.SpeechSynthesisOutputFormat.Audio16Khz32KBitRateMonoMp3,
+    // 24kHz MP3 for Dragon HD voice compatibility
+    sdk: SpeechSDK.SpeechSynthesisOutputFormat.Audio24Khz96KBitRateMonoMp3,
     contentType: "audio/mpeg",
   };
 }
