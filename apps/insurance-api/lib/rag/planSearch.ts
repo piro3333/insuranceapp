@@ -90,6 +90,27 @@ export const WV_PLANS: PlanMapping[] = [
     category: "medicaid",
     relatedPlanIds: ["WV_MEDICAID_PDL", "WV_REF_MED_COST"],
   },
+  {
+    label: "Highmark Health Options - Medicaid",
+    filename: "HM_MCD.pdf",
+    planId: "WV_HM_MCD",
+    category: "medicaid",
+    relatedPlanIds: ["WV_MEDICAID_PDL", "WV_REF_MED_COST"],
+  },
+  {
+    label: "WV Medicaid - Fee For Service (Green Card)",
+    filename: "MED_FFS.pdf",
+    planId: "WV_MED_FFS",
+    category: "medicaid",
+    relatedPlanIds: ["WV_MEDICAID_PDL", "WV_REF_MED_COST"],
+  },
+  {
+    label: "Mountain Health Promise (Foster/Specialized)",
+    filename: "MHP_FOSTER.pdf",
+    planId: "WV_MHP_FOSTER",
+    category: "medicaid",
+    relatedPlanIds: ["WV_MEDICAID_PDL", "WV_REF_MED_COST"],
+  },
 
   // ═══ CHIP ═══
   {
@@ -148,21 +169,21 @@ export const WV_PLANS: PlanMapping[] = [
     filename: "CS_ACA_GOLD.pdf",
     planId: "WV_CS_ACA_GOLD",
     category: "marketplace",
-    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG"],
+    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG", "WV_CS_PA_LIST"],
   },
   {
     label: "CareSource - Marketplace (ACA) - Silver",
     filename: "CS_ACA_SILV.pdf",
     planId: "WV_CS_ACA_SILV",
     category: "marketplace",
-    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG"],
+    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG", "WV_CS_PA_LIST"],
   },
   {
     label: "CareSource - Marketplace (ACA) - Bronze",
     filename: "CS_ACA_BRNZ.pdf",
     planId: "WV_CS_ACA_BRNZ",
     category: "marketplace",
-    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG"],
+    relatedPlanIds: ["WV_CS_RULES", "WV_REF_CS_DRUG", "WV_CS_PA_LIST"],
   },
   {
     label: "CareSource - All Plans (Rules)",
@@ -235,6 +256,24 @@ export const WV_PLANS: PlanMapping[] = [
     label: "Original Medicare (Red/White/Blue Card)",
     filename: "MED_ORIG.pdf",
     planId: "WV_MED_ORIG",
+    category: "medicare",
+  },
+  {
+    label: "UnitedHealthcare - Medicare Advantage (AARP)",
+    filename: "UHC_MA.pdf",
+    planId: "WV_UHC_MA",
+    category: "medicare",
+  },
+  {
+    label: "Aetna - Medicare Advantage (Eagle/Premier)",
+    filename: "AETNA_MA.pdf",
+    planId: "WV_AETNA_MA",
+    category: "medicare",
+  },
+  {
+    label: "Highmark - Medicare Advantage (Freedom Blue)",
+    filename: "HM_MA_BLUE.pdf",
+    planId: "WV_HM_MA_BLUE",
     category: "medicare",
   },
 
@@ -415,10 +454,17 @@ function getSearchClient(): SearchClient<any> {
 
 // Drug-related keywords that should boost formulary docs
 const DRUG_KEYWORDS = [
-  "drug", "medication", "prescription", "rx", "medicine", "pharmacy", "formulary",
+  // Common terms
+  "drug", "medication", "prescription", "rx", "medicine", "meds", "pharmacy", "formulary",
+  // Tier/cost terms
   "tier", "copay", "covered", "generic", "brand", "preferred", "non-preferred",
-  "prior auth", "step therapy", "quantity limit", "ozempic", "wegovy", "adderall",
-  "vyvanse", "insulin", "amoxicillin", "antibiotic",
+  // Prior auth terms  
+  "prior auth", "step therapy", "quantity limit",
+  // Action terms (switching, refills, etc.)
+  "switch", "refill", "fill", "dispense",
+  // Common drug names
+  "ozempic", "wegovy", "adderall", "vyvanse", "insulin", "amoxicillin", "antibiotic",
+  "metformin", "lipitor", "atorvastatin", "lisinopril", "gabapentin", "omeprazole",
 ];
 
 /**
