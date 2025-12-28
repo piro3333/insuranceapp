@@ -1,10 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { sql } from "drizzle-orm";
-import { pgPool, chatCompletion, searchClient, fetchBlobMetadata } from "@/lib/azure/clients";
+import { pgPool, chatCompletion, fetchBlobMetadata } from "@/lib/azure/clients";
+import {
+  searchPlan,
+  searchByPlanLabel,
+  searchWithFuzzyPlan,
+  buildRAGContext,
+  findPlanById,
+  findPlanByLabel,
+  fuzzyMatchPlan,
+  PlanMapping,
+} from "@/lib/rag";
 
 const DB_TIMEOUT_MS = Number(process.env.RAG_DB_TIMEOUT_MS ?? 5000);
-const SEARCH_TIMEOUT_MS = Number(process.env.RAG_SEARCH_TIMEOUT_MS ?? 5000);
 const BLOB_ACCOUNT = process.env.AZURE_STORAGE_ACCOUNT;
 const BLOB_CONTAINER = process.env.AZURE_STORAGE_CONTAINER;
 
@@ -50,8 +59,26 @@ async function runWithTimeout<T>(fn: () => Promise<T>, ms: number): Promise<T | 
 }
 
 type QueryBody = {
-  plan_id: string;
+  // ═══ New plan-locked format ═══
+  /** Plan ID (e.g., "WV_PEIA_A") - exact match */
+  planId?: string;
+  /** Plan label from dropdown (e.g., "PEIA - Plan A (State Employees)") - exact match */
+  planLabel?: string;
+  /** Natural language plan description for voice AI (e.g., "I have aetna medicaid") - fuzzy match */
+  planDescription?: string;
+  /** State code (defaults to "WV") */
+  stateCode?: string;
+  /** The user's question */
   question: string;
+  /** Include related docs like rules and drug lists (default: true) */
+  includeRelated?: boolean;
+  /** Max chunks to retrieve (default: 8) */
+  maxChunks?: number;
+  
+  // ═══ Legacy format (backwards compatible) ═══
+  company?: string | null;
+  plan?: string | null;
+  plan_id?: string;
 };
 
 export async function GET() {
@@ -60,14 +87,16 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
-    // Quick visibility that route is invoked
-    // eslint-disable-next-line no-console
     console.log("/api/query invoked");
 
     const body = (await req.json()) as QueryBody;
-    if (!body?.plan_id || !body?.question) {
-      return NextResponse.json({ error: "Missing plan_id or question" }, { status: 400 });
+    if (!body?.question) {
+      return NextResponse.json({ error: "Missing question" }, { status: 400 });
     }
+
+    const stateCode = body.stateCode || "WV";
+    const includeRelated = body.includeRelated !== false;
+    const maxChunks = body.maxChunks || 8;
 
     // Allow per-request toggles via headers, fallback to env
     const h = req.headers;
@@ -75,118 +104,193 @@ export async function POST(req: NextRequest) {
     const disableSearch = h.get("x-rag-disable-search") === "1" || process.env.RAG_DISABLE_SEARCH === "1";
     const disableOpenAI = h.get("x-rag-disable-openai") === "1" || process.env.RAG_DISABLE_OPENAI === "1";
 
-    const db = disableDb ? null : drizzle(pgPool);
+    // ─────────────────────────────────────────────────────────────────────────
+    // Resolve the plan from various input formats
+    // ─────────────────────────────────────────────────────────────────────────
+    
+    let resolvedPlan: PlanMapping | undefined;
+    let planMatchMethod: "planId" | "planLabel" | "planDescription" | "legacy" | "none" = "none";
 
-    // 1) Fetch structured data from Postgres for the plan
-    let plan = { rows: [] as any[] } as any;
+    // Priority 1: Exact plan ID
+    if (body.planId) {
+      resolvedPlan = findPlanById(stateCode, body.planId);
+      planMatchMethod = "planId";
+    }
+    // Priority 2: Exact plan label (from dropdown)
+    else if (body.planLabel) {
+      resolvedPlan = findPlanByLabel(stateCode, body.planLabel);
+      planMatchMethod = "planLabel";
+    }
+    // Priority 3: Fuzzy match from description (voice AI)
+    else if (body.planDescription) {
+      resolvedPlan = fuzzyMatchPlan(stateCode, body.planDescription);
+      planMatchMethod = "planDescription";
+    }
+    // Priority 4: Legacy format - try to fuzzy match from company/plan
+    else if (body.company || body.plan || body.plan_id) {
+      const legacyQuery = [body.company, body.plan, body.plan_id].filter(Boolean).join(" ");
+      resolvedPlan = fuzzyMatchPlan(stateCode, legacyQuery);
+      planMatchMethod = "legacy";
+    }
+
+    if (!resolvedPlan) {
+      return NextResponse.json({
+        error: "Could not identify insurance plan",
+        hint: "Provide planId, planLabel, or planDescription",
+        received: {
+          planId: body.planId,
+          planLabel: body.planLabel,
+          planDescription: body.planDescription,
+          legacy: { company: body.company, plan: body.plan, plan_id: body.plan_id },
+        },
+      }, { status: 400 });
+    }
+
+    console.log(`[RAG] Resolved plan: ${resolvedPlan.label} (${resolvedPlan.planId}) via ${planMatchMethod}`);
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Fetch structured data from Postgres (if available)
+    // ─────────────────────────────────────────────────────────────────────────
+    
+    const db = disableDb ? null : drizzle(pgPool);
+    let planData = { rows: [] as any[] } as any;
     let benefits = { rows: [] as any[] } as any;
     let serviceTypes = { rows: [] as any[] } as any;
+
     if (!disableDb && db) {
+      const planSearchTerm = resolvedPlan.planId;
       const [planResult, benefitsResult, serviceTypesResult] = await Promise.all([
-        runWithTimeout(() => db.execute(sql`select * from insurance_plans where plan_id = ${body.plan_id} limit 1`), DB_TIMEOUT_MS),
-        runWithTimeout(() => db.execute(sql`select * from plan_benefits where plan_id = ${body.plan_id} limit 200`), DB_TIMEOUT_MS),
-        runWithTimeout(() => db.execute(sql`select * from service_types limit 200`), DB_TIMEOUT_MS),
+        runWithTimeout(
+          () => db.execute(sql`SELECT * FROM insurance_plans WHERE plan_id ILIKE ${'%' + planSearchTerm + '%'} OR plan_name ILIKE ${'%' + planSearchTerm + '%'} LIMIT 1`),
+          DB_TIMEOUT_MS
+        ),
+        runWithTimeout(
+          () => db.execute(sql`SELECT * FROM plan_benefits WHERE plan_id ILIKE ${'%' + planSearchTerm + '%'} LIMIT 200`),
+          DB_TIMEOUT_MS
+        ),
+        runWithTimeout(
+          () => db.execute(sql`SELECT * FROM service_types LIMIT 200`),
+          DB_TIMEOUT_MS
+        ),
       ]);
-      plan = planResult ?? plan;
+      planData = planResult ?? planData;
       benefits = benefitsResult ?? benefits;
       serviceTypes = serviceTypesResult ?? serviceTypes;
     }
 
-    // 2) Query Cognitive Search for relevant passages
-    let passages: Array<{ id?: string; metadata_storage_name?: string; metadata_storage_path?: string; content?: string; plan_id?: string | null }> = [];
+    // ─────────────────────────────────────────────────────────────────────────
+    // Plan-Locked RAG Search
+    // ─────────────────────────────────────────────────────────────────────────
+    
+    let searchResult;
+    let ragContext = "";
+
     if (!disableSearch) {
-      const searchCollected = await runWithTimeout(async () => {
-        const escapedPlanId = body.plan_id.replace(/'/g, "''");
-        const results = await searchClient.search(body.question, {
-          searchFields: ["content", "metadata_storage_name"],
-          top: 5,
-          filter: `metadata_planid eq '${escapedPlanId}'`,
+      try {
+        searchResult = await searchPlan(resolvedPlan.planId, body.question, {
+          includeRelated,
+          top: maxChunks,
+          stateCode,
         });
-        const collected: Array<{ id?: string; metadata_storage_name?: string; metadata_storage_path?: string; content?: string; plan_id?: string | null }> = [];
-        for await (const result of results.results) {
-          const doc: any = result.document;
-          collected.push({
-            id: doc.id,
-            metadata_storage_name: doc.metadata_storage_name,
-            metadata_storage_path: doc.metadata_storage_path,
-            content: doc.content,
-            plan_id: doc.metadata_planid ?? null,
-          });
-        }
-        return collected;
-      }, SEARCH_TIMEOUT_MS);
-      passages = searchCollected ?? passages;
+
+        console.log(`[RAG] Found ${searchResult.chunks.length} chunks in ${searchResult.searchDurationMs}ms`);
+
+        // Build optimized context for LLM
+        ragContext = buildRAGContext(searchResult, 4000);
+      } catch (err) {
+        console.error("[RAG] Search error:", err);
+        // Continue without search results
+      }
     }
 
-    const decoratedPassages = await Promise.all(
-      passages.map(async (p) => {
-        const url = buildBlobUrl(p.metadata_storage_path, p.metadata_storage_name);
-        let planIdFromMetadata = p.plan_id ?? null;
-        if (!planIdFromMetadata && url) {
-          const metadata = await fetchBlobMetadata(url);
-          const metaPlan = metadata?.planid || metadata?.plan_id;
-          if (metaPlan) planIdFromMetadata = metaPlan;
-        }
-        return {
-          ...p,
-          resolvedUrl: url,
-          plan_id: planIdFromMetadata,
-        };
-      })
-    );
+    // ─────────────────────────────────────────────────────────────────────────
+    // Build LLM Prompt
+    // ─────────────────────────────────────────────────────────────────────────
+    
+    const systemPrompt = `You are a healthcare benefits assistant for ${resolvedPlan.label}.
 
-    const filteredPassages = decoratedPassages.filter((p) => !p.plan_id || p.plan_id === body.plan_id);
+Your role:
+- Answer questions about this specific insurance plan
+- Be concise and specific
+- Quote copays, deductibles, and coverage limits when available
+- If information is unclear, say so and suggest the member call their plan
+- Cite source documents when referencing specific information
 
-    // 3) Compose a prompt to summarize with both sources
-    const systemPrompt = `You are a healthcare benefits assistant. Answer the user's question using both structured plan data and retrieved passages. Be concise and specific. If information is unclear, say so and suggest next steps. Return a short answer, then bullet next steps, and cite source filenames when using passages.`;
+Plan: ${resolvedPlan.label}
+Category: ${resolvedPlan.category}
+State: ${stateCode}`;
 
     const structuredContext = {
-      plan: plan.rows?.[0] ?? null,
+      plan: planData.rows?.[0] ?? null,
       benefits: benefits.rows ?? [],
       service_types: serviceTypes.rows ?? [],
     };
 
-    const retrievedContext = filteredPassages
-      .map((p, i) => ({
-        index: i + 1,
-        file: p.metadata_storage_name,
-        url: p.resolvedUrl,
-        content: p.content,
-      }))
-      .slice(0, 5);
+    // Format passages for response
+    const passagesForResponse = searchResult?.chunks.slice(0, 5).map((chunk, i) => ({
+      index: i + 1,
+      file: chunk.sourceFilename,
+      planId: chunk.planId,
+      score: chunk.score,
+      content: chunk.content.length > 500 ? chunk.content.slice(0, 500) + "..." : chunk.content,
+    })) ?? [];
 
-    const userPrompt = `Question: ${body.question}\n\nStructured Plan Data (JSON):\n${JSON.stringify(structuredContext, null, 2)}\n\nRetrieved Passages (JSON):\n${JSON.stringify(retrievedContext, null, 2)}\n\nCompose the final answer now.`;
+    const userPrompt = `Question: ${body.question}
 
+${ragContext ? `## Retrieved Plan Documents\n\n${ragContext}` : ""}
+
+${structuredContext.plan ? `## Structured Plan Data\n${JSON.stringify(structuredContext, null, 2)}` : ""}
+
+Answer the member's question based on the information above. Be specific and cite sources.`;
+
+    // Log token estimate
+    const estimatedTokens = Math.ceil((systemPrompt.length + userPrompt.length) / 4);
+    console.log(`[RAG] Estimated prompt tokens: ${estimatedTokens}`);
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // Generate Response
+    // ─────────────────────────────────────────────────────────────────────────
+    
     let text = "";
+    const voiceFallback = searchResult?.chunks.length 
+      ? "I found some relevant information in your plan documents, but I'm having trouble summarizing it right now. Could you try asking your question in a different way?"
+      : "I'm having trouble looking that up right now. Could you try rephrasing your question?";
+
     if (!disableOpenAI) {
       try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 10000);
         text = await chatCompletion([
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ], 0.2);
-        clearTimeout(timeout);
       } catch (e) {
-        text = "I analyzed available data and compiled findings below.";
+        console.error("[RAG] OpenAI call failed:", e);
+        text = voiceFallback;
       }
     } else {
-      text = "I analyzed available data and compiled findings below.";
+      text = voiceFallback;
     }
 
     return NextResponse.json({
       answer: text,
-      passages: retrievedContext,
+      plan: {
+        id: resolvedPlan.planId,
+        label: resolvedPlan.label,
+        category: resolvedPlan.category,
+        filename: resolvedPlan.filename,
+        matchMethod: planMatchMethod,
+      },
+      passages: passagesForResponse,
       debug: {
+        stateCode,
         disableDb,
         disableSearch,
         disableOpenAI,
+        includeRelated,
         planRow: structuredContext.plan ? 1 : 0,
         benefitCount: structuredContext.benefits?.length ?? 0,
-        serviceTypesCount: structuredContext.service_types?.length ?? 0,
-        passageCount: retrievedContext.length,
-        lastSearchCount: passages.length,
-        searchIds: filteredPassages.map((p) => p.id).filter(Boolean),
+        chunkCount: searchResult?.chunks.length ?? 0,
+        searchDurationMs: searchResult?.searchDurationMs ?? 0,
+        estimatedTokens,
       },
     });
   } catch (err: any) {
@@ -194,5 +298,3 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: err?.message || "Internal Server Error" }, { status: 500 });
   }
 }
-
-

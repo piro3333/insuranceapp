@@ -12,7 +12,13 @@
     "run:indexer": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/runIndexer.ts",
     "sync:search-metadata": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/updateSearchMetadata.ts",
     "ingest:pdf": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/ingestPDF.ts",
-    "ingest:blob": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/ingestBlob.ts"
+    "ingest:blob": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/ingestBlob.ts",
+    "upload:state": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/uploadStateDocs.ts",
+    "setup:chunked-indexer": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/setupChunkedIndexer.ts",
+    "indexer:status": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/indexerStatus.ts",
+    "indexer:reset": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/resetIndexer.ts",
+    "chunk:upload": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/chunkAndUpload.ts",
+    "test:search": "DOTENV_CONFIG_PATH=.env.local TS_NODE_PROJECT=tsconfig.scripts.json node -r dotenv/config -r ts-node/register scripts/testPlanSearch.ts"
   },
   "dependencies": {
     "@react-google-maps/api": "^2.20.6",
@@ -33,6 +39,7 @@
     "drizzle-orm": "^0.44.7",
     "eslint": "8.57.0",
     "eslint-config-next": "14.2.7",
+    "pdfjs-dist": "^3.11.174",
     "pg": "^8.16.3",
     "postcss": "8.4.38",
     "tailwindcss": "3.4.13",
