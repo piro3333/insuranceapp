@@ -245,7 +245,14 @@ export default function AskPage() {
       const normalizedInsurance = insurance.trim().toLowerCase();
       const normalizedPlan = plan.trim().toLowerCase();
       const planKey = `${normalizedInsurance}::${normalizedPlan}`;
-      const planLabel = PLAN_ID_LOOKUP[planKey] || plan; // Use lookup or fall back to selected plan
+      const lookupResult = PLAN_ID_LOOKUP[planKey];
+
+      // Use planLabel if exact lookup found, otherwise use planDescription for fuzzy match
+      const planLabel = lookupResult || undefined;
+      const planDescription = lookupResult ? undefined : plan;
+
+      console.log("[RAG Debug] insurance:", insurance, "plan:", plan);
+      console.log("[RAG Debug] planKey:", planKey, "planLabel:", planLabel, "planDescription:", planDescription);
 
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (process.env.NEXT_PUBLIC_RAG_DISABLE_DB === "1") headers["x-rag-disable-db"] = "1";
@@ -255,11 +262,13 @@ export default function AskPage() {
       setIsLoading(true);
 
       try {
+        // Send planLabel for exact match, or planDescription for fuzzy match
         const response = await fetch("/api/query", {
           method: "POST",
           headers,
           body: JSON.stringify({
-            planLabel: planLabel,
+            ...(planLabel && { planLabel }),
+            ...(planDescription && { planDescription }),
             question: trimmedQuestion,
           }),
         });
