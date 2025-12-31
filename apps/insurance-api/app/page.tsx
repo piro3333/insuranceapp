@@ -495,7 +495,7 @@ export default function LandingPage() {
             <form onSubmit={handleSubmit} className="grid gap-5 p-6 md:p-8">
               <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
                 <div>
-                  <label className="mb-2.5 block text-sm font-bold text-gray-900">Insurance provider</label>
+                  <label className="mb-2.5 block text-sm font-bold text-gray-900">Plan category</label>
                   <select
                     value={insurance}
                     onChange={(e) => setInsurance(e.target.value)}
@@ -503,16 +503,13 @@ export default function LandingPage() {
                     required
                   >
                     <option value="" disabled>
-                      Select your provider
+                      Select your plan type
                     </option>
-                    <option>Aetna</option>
-                    <option>BlueCross BlueShield</option>
-                    <option>Cigna</option>
-                    <option>UnitedHealthcare</option>
-                    <option>Kaiser Permanente</option>
-                    <option>Medicare</option>
-                    <option>Medicaid</option>
-                    <option>Other</option>
+                    {Object.keys(INSURANCE_PLANS).map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
@@ -559,7 +556,7 @@ export default function LandingPage() {
                           <path fillRule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
                         </svg>
                         <p className="text-xs font-medium text-amber-800">
-                          Please select your insurance provider first
+                          Please select your plan category first
                         </p>
                       </div>
                     </div>

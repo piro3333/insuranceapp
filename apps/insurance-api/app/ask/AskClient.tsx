@@ -194,8 +194,7 @@ export default function AskPage() {
 
   // Get available plans based on selected insurance
   const availablePlans = insurance ? INSURANCE_PLANS[insurance] || [] : [];
-  const selectedPlanKey = `${insurance.trim().toLowerCase()}::${plan.trim().toLowerCase()}`;
-  const planIsSupported = Boolean(PLAN_ID_LOOKUP[selectedPlanKey]);
+  // All WV plans from dropdown are supported
 
   // Reset plan when insurance changes
   useEffect(() => {
@@ -246,18 +245,7 @@ export default function AskPage() {
       const normalizedInsurance = insurance.trim().toLowerCase();
       const normalizedPlan = plan.trim().toLowerCase();
       const planKey = `${normalizedInsurance}::${normalizedPlan}`;
-      const planIdValue = normalizedInsurance && normalizedPlan ? PLAN_ID_LOOKUP[planKey] : undefined;
-
-      if (!planIdValue) {
-        const assistantMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content:
-            "I don't recognize that plan. Please select a plan from the dropdown to continue. All West Virginia plans are fully indexed and ready to answer your questions.",
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-        return;
-      }
+      const planLabel = PLAN_ID_LOOKUP[planKey] || plan; // Use lookup or fall back to selected plan
 
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (process.env.NEXT_PUBLIC_RAG_DISABLE_DB === "1") headers["x-rag-disable-db"] = "1";
@@ -271,7 +259,7 @@ export default function AskPage() {
           method: "POST",
           headers,
           body: JSON.stringify({
-            planLabel: planIdValue, // planIdValue now contains the plan label string
+            planLabel: planLabel,
             question: trimmedQuestion,
           }),
         });
@@ -349,7 +337,6 @@ export default function AskPage() {
     if (
       autoStartParam === "1" &&
       questionParam &&
-      planIsSupported &&
       insurance &&
       plan &&
       zip &&
@@ -360,7 +347,7 @@ export default function AskPage() {
       setIsTransitioning(false);
       submitQuestion(questionParam);
     }
-  }, [searchParams, insurance, plan, zip, planIsSupported, submitQuestion]);
+  }, [searchParams, insurance, plan, zip, submitQuestion]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -442,22 +429,19 @@ export default function AskPage() {
                   <form onSubmit={handleSubmit} className="grid gap-4 p-6">
                     <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
                       <div>
-                        <label className="mb-2 block text-sm font-bold text-gray-900">Insurance provider</label>
+                        <label className="mb-2 block text-sm font-bold text-gray-900">Plan category</label>
                         <select
                           value={insurance}
                           onChange={(e) => setInsurance(e.target.value)}
                           className="w-full rounded-lg border border-gray-200/80 bg-white px-4 py-3 text-sm text-gray-900 shadow-sm ring-1 ring-gray-900/[0.03] outline-none transition-all hover:border-gray-300 hover:shadow focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                           required
                         >
-                          <option value="" disabled>Select your provider</option>
-                          <option>Aetna</option>
-                          <option>BlueCross BlueShield</option>
-                          <option>Cigna</option>
-                          <option>UnitedHealthcare</option>
-                          <option>Kaiser Permanente</option>
-                          <option>Medicare</option>
-                          <option>Medicaid</option>
-                          <option>Other</option>
+                          <option value="" disabled>Select your plan type</option>
+                          {Object.keys(INSURANCE_PLANS).map((category) => (
+                            <option key={category} value={category}>
+                              {category}
+                            </option>
+                          ))}
                         </select>
                       </div>
 
@@ -506,7 +490,7 @@ export default function AskPage() {
                                 <path fillRule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
                               </svg>
                               <p className="text-xs font-medium text-amber-800">
-                                Please select your insurance provider first
+                                Please select your plan category first
                               </p>
                             </div>
                           </div>
