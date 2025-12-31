@@ -191,16 +191,19 @@ export default function AskPage() {
   const [showPlanWarning, setShowPlanWarning] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const hasAutostartedRef = useRef(false);
+  const lockedPlanLabelRef = useRef<string | null>(null); // Locks in plan after first question
 
   // Get available plans based on selected insurance
   const availablePlans = insurance ? INSURANCE_PLANS[insurance] || [] : [];
   // All WV plans from dropdown are supported
 
-  // Reset plan when insurance changes
+  // Reset plan when insurance changes (only before conversation starts)
   useEffect(() => {
-    setPlan("");
-    setShowPlanWarning(false);
-  }, [insurance]);
+    if (!hasStarted) {
+      setPlan("");
+      setShowPlanWarning(false);
+    }
+  }, [insurance, hasStarted]);
 
   // Handle plan field click when insurance not selected
   const handlePlanClick = () => {
@@ -242,17 +245,19 @@ export default function AskPage() {
       setMessages((prev) => [...prev, userMessage]);
       setCurrentInput("");
 
-      const normalizedInsurance = insurance.trim().toLowerCase();
-      const normalizedPlan = plan.trim().toLowerCase();
-      const planKey = `${normalizedInsurance}::${normalizedPlan}`;
-      const lookupResult = PLAN_ID_LOOKUP[planKey];
+      // Lock in the plan label on first question, reuse for all follow-ups
+      if (!lockedPlanLabelRef.current) {
+        const normalizedInsurance = insurance.trim().toLowerCase();
+        const normalizedPlan = plan.trim().toLowerCase();
+        const planKey = `${normalizedInsurance}::${normalizedPlan}`;
+        const lookupResult = PLAN_ID_LOOKUP[planKey];
+        // Use lookup result or fall back to the plan name directly
+        lockedPlanLabelRef.current = lookupResult || plan;
+        console.log("[RAG] Locked plan:", lockedPlanLabelRef.current);
+      }
 
-      // Use planLabel if exact lookup found, otherwise use planDescription for fuzzy match
-      const planLabel = lookupResult || undefined;
-      const planDescription = lookupResult ? undefined : plan;
-
-      console.log("[RAG Debug] insurance:", insurance, "plan:", plan);
-      console.log("[RAG Debug] planKey:", planKey, "planLabel:", planLabel, "planDescription:", planDescription);
+      const planLabel = lockedPlanLabelRef.current;
+      console.log("[RAG] Using plan for query:", planLabel);
 
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (process.env.NEXT_PUBLIC_RAG_DISABLE_DB === "1") headers["x-rag-disable-db"] = "1";
@@ -262,13 +267,12 @@ export default function AskPage() {
       setIsLoading(true);
 
       try {
-        // Send planLabel for exact match, or planDescription for fuzzy match
+        // Send the locked-in plan label
         const response = await fetch("/api/query", {
           method: "POST",
           headers,
           body: JSON.stringify({
-            ...(planLabel && { planLabel }),
-            ...(planDescription && { planDescription }),
+            planLabel,
             question: trimmedQuestion,
           }),
         });
@@ -380,6 +384,7 @@ export default function AskPage() {
     setHasStarted(false);
     setMessages([]);
     setCurrentInput("");
+    lockedPlanLabelRef.current = null; // Reset locked plan for new conversation
   };
 
   return (
