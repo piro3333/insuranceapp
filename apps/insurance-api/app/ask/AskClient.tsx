@@ -36,57 +36,99 @@ interface Message {
   providerLink?: string;
 }
 
-// Plan options for each insurance provider
+// West Virginia Plan Options (organized by category)
 const INSURANCE_PLANS: Record<string, string[]> = {
-  "Aetna": [
-    "Aetna Choice POS II",
-    "Aetna Open Choice HMO",
-    "Aetna Select PPO",
-    "Aetna Signature Administrators PPO"
-  ],
-  "BlueCross BlueShield": [
-    "Blue Care Duke Employees 2025",
-    "Blue Options PPO",
-    "Blue Advantage HMO",
-    "Blue Choice PPO",
-    "Blue Priority HMO"
-  ],
-  "Cigna": [
-    "Cigna Open Access Plus",
-    "Cigna LocalPlus",
-    "Cigna Network",
-    "Cigna Choice Fund"
-  ],
-  "UnitedHealthcare": [
-    "UHC Choice Plus",
-    "UHC Options PPO",
-    "UHC Navigate HMO",
-    "UHC Core"
-  ],
-  "Kaiser Permanente": [
-    "Kaiser HMO",
-    "Kaiser Deductible HMO",
-    "Kaiser Out-of-Area"
-  ],
-  "Medicare": [
-    "Medicare Advantage HMO",
-    "Medicare Advantage PPO",
-    "Medicare Supplement Plan G",
-    "Original Medicare"
+  "PEIA (State Employees)": [
+    "PEIA - Plan A (State Employees)",
+    "PEIA - Plan B (State Employees)",
+    "PEIA - Plan C (State Employees)",
   ],
   "Medicaid": [
-    "Medicaid Managed Care",
-    "Medicaid Fee-for-Service",
-    "Medicaid HMO"
+    "Aetna Better Health - Medicaid",
+    "Wellpoint - Medicaid",
+    "The Health Plan - Medicaid (Mountain Health Trust)",
+    "Highmark Health Options - Medicaid",
+    "WV Medicaid - Fee For Service (Green Card)",
+    "Mountain Health Promise (Foster/Specialized)",
   ],
-  "Other": [
-    "Custom Plan"
-  ]
+  "CHIP (Kids)": [
+    "WV CHIP - Gold/Blue (Kids)",
+  ],
+  "Marketplace (ACA)": [
+    "Highmark BCBS - Marketplace (ACA) - Gold",
+    "Highmark BCBS - Marketplace (ACA) - Silver",
+    "Highmark BCBS - Marketplace (ACA) - Bronze",
+    "Highmark BCBS - Marketplace (ACA) - HSA",
+    "CareSource - Marketplace (ACA) - Gold",
+    "CareSource - Marketplace (ACA) - Silver",
+    "CareSource - Marketplace (ACA) - Bronze",
+  ],
+  "Employer Plans": [
+    "Highmark BCBS - Employer Plan (Auth & Medical Necessity)",
+    "Highmark BCBS - Employer Plan (Billing & Payment)",
+    "UnitedHealthcare - Employer Plan (Job)",
+    "Cigna - Employer Plan (Job)",
+    "Aetna - Employer Plan (Job)",
+    "The Health Plan - Employer (Commercial)",
+    "The Health Plan - Individual (Off-Exchange)",
+    "Peak Health - Employee Plan (Commercial)",
+  ],
+  "Medicare": [
+    "Original Medicare (Red/White/Blue Card)",
+    "Humana - Medicare Advantage (Gold Plus)",
+    "Humana - PEIA (Retired Teachers)",
+    "Peak Health - Medicare Advantage (Standard)",
+    "UnitedHealthcare - Medicare Advantage (AARP)",
+    "Aetna - Medicare Advantage (Eagle/Premier)",
+    "Highmark - Medicare Advantage (Freedom Blue)",
+  ],
+  "Military": [
+    "Tricare East - Military/Vets",
+  ],
 };
 
+// Map category::plan to backend planLabel for WV plans
 const PLAN_ID_LOOKUP: Record<string, string> = {
-  "bluecross blueshield::blue care duke employees 2025": "bcbsnc_bluecare_duke_2025",
-  "cigna::cigna open access plus": "cigna_openaccessplus_ppo_2025",
+  // PEIA
+  "peia (state employees)::peia - plan a (state employees)": "PEIA - Plan A (State Employees)",
+  "peia (state employees)::peia - plan b (state employees)": "PEIA - Plan B (State Employees)",
+  "peia (state employees)::peia - plan c (state employees)": "PEIA - Plan C (State Employees)",
+  // Medicaid
+  "medicaid::aetna better health - medicaid": "Aetna Better Health - Medicaid",
+  "medicaid::wellpoint - medicaid": "Wellpoint - Medicaid",
+  "medicaid::the health plan - medicaid (mountain health trust)": "The Health Plan - Medicaid (Mountain Health Trust)",
+  "medicaid::highmark health options - medicaid": "Highmark Health Options - Medicaid",
+  "medicaid::wv medicaid - fee for service (green card)": "WV Medicaid - Fee For Service (Green Card)",
+  "medicaid::mountain health promise (foster/specialized)": "Mountain Health Promise (Foster/Specialized)",
+  // CHIP
+  "chip (kids)::wv chip - gold/blue (kids)": "WV CHIP - Gold/Blue (Kids)",
+  // Marketplace ACA
+  "marketplace (aca)::highmark bcbs - marketplace (aca) - gold": "Highmark BCBS - Marketplace (ACA) - Gold",
+  "marketplace (aca)::highmark bcbs - marketplace (aca) - silver": "Highmark BCBS - Marketplace (ACA) - Silver",
+  "marketplace (aca)::highmark bcbs - marketplace (aca) - bronze": "Highmark BCBS - Marketplace (ACA) - Bronze",
+  "marketplace (aca)::highmark bcbs - marketplace (aca) - hsa": "Highmark BCBS - Marketplace (ACA) - HSA",
+  "marketplace (aca)::caresource - marketplace (aca) - gold": "CareSource - Marketplace (ACA) - Gold",
+  "marketplace (aca)::caresource - marketplace (aca) - silver": "CareSource - Marketplace (ACA) - Silver",
+  "marketplace (aca)::caresource - marketplace (aca) - bronze": "CareSource - Marketplace (ACA) - Bronze",
+  // Employer
+  "employer plans::highmark bcbs - employer plan (auth & medical necessity)": "Highmark BCBS - Employer Plan (Auth & Medical Necessity)",
+  "employer plans::highmark bcbs - employer plan (billing & payment)": "Highmark BCBS - Employer Plan (Billing & Payment)",
+  "employer plans::unitedhealthcare - employer plan (job)": "UnitedHealthcare - Employer Plan (Job)",
+  "employer plans::cigna - employer plan (job)": "Cigna - Employer Plan (Job)",
+  "employer plans::aetna - employer plan (job)": "Aetna - Employer Plan (Job)",
+  "employer plans::the health plan - employer (commercial)": "The Health Plan - Employer (Commercial)",
+  "employer plans::the health plan - individual (off-exchange)": "The Health Plan - Individual (Off-Exchange)",
+  "employer plans::peak health - employee plan (commercial)": "Peak Health - Employee Plan (Commercial)",
+  // Medicare
+  "medicare::original medicare (red/white/blue card)": "Original Medicare (Red/White/Blue Card)",
+  "medicare::humana - medicare advantage (gold plus)": "Humana - Medicare Advantage (Gold Plus)",
+  "medicare::humana - peia (retired teachers)": "Humana - PEIA (Retired Teachers)",
+  "medicare::peak health - medicare advantage (standard)": "Peak Health - Medicare Advantage (Standard)",
+  "medicare::unitedhealthcare - medicare advantage (aarp)": "UnitedHealthcare - Medicare Advantage (AARP)",
+  "medicare::aetna - medicare advantage (eagle/premier)": "Aetna - Medicare Advantage (Eagle/Premier)",
+  "medicare::highmark - medicare advantage (freedom blue)": "Highmark - Medicare Advantage (Freedom Blue)",
+  // Military
+  "military::tricare east - military/vets": "Tricare East - Military/Vets",
 };
 
 const shouldSuggestProviders = (text: string) => {
@@ -211,7 +253,7 @@ export default function AskPage() {
           id: (Date.now() + 1).toString(),
           role: "assistant",
           content:
-            "I don't have that plan's documents yet. For local testing, try \"Cigna Open Access Plus\" or \"Blue Care Duke Employees 2025\"—those are fully indexed.",
+            "I don't recognize that plan. Please select a plan from the dropdown to continue. All West Virginia plans are fully indexed and ready to answer your questions.",
         };
         setMessages((prev) => [...prev, assistantMessage]);
         return;
@@ -229,7 +271,7 @@ export default function AskPage() {
           method: "POST",
           headers,
           body: JSON.stringify({
-            plan_id: planIdValue,
+            planLabel: planIdValue, // planIdValue now contains the plan label string
             question: trimmedQuestion,
           }),
         });
@@ -453,11 +495,7 @@ export default function AskPage() {
                         ))}
                       </select>
                       
-                      {!planIsSupported && plan && (
-                        <p className="mt-2 text-xs font-semibold text-amber-600">
-                          For the live demo, pick “Cigna Open Access Plus” or “Blue Care Duke Employees 2025.”
-                        </p>
-                      )}
+                      {/* All WV plans are now supported */}
                       
                       {/* Warning tooltip */}
                       {showPlanWarning && (

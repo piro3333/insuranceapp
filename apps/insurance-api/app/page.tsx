@@ -4,52 +4,55 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-// Plan options for each insurance provider
+// West Virginia Plan Options (organized by category)
 const INSURANCE_PLANS: Record<string, string[]> = {
-  "Aetna": [
-    "Aetna Choice POS II",
-    "Aetna Open Choice HMO",
-    "Aetna Select PPO",
-    "Aetna Signature Administrators PPO"
-  ],
-  "BlueCross BlueShield": [
-    "Blue Care Duke Employees 2025",
-    "Blue Options PPO",
-    "Blue Advantage HMO",
-    "Blue Choice PPO",
-    "Blue Priority HMO"
-  ],
-  "Cigna": [
-    "Cigna Open Access Plus",
-    "Cigna LocalPlus",
-    "Cigna Network",
-    "Cigna Choice Fund"
-  ],
-  "UnitedHealthcare": [
-    "UHC Choice Plus",
-    "UHC Options PPO",
-    "UHC Navigate HMO",
-    "UHC Core"
-  ],
-  "Kaiser Permanente": [
-    "Kaiser HMO",
-    "Kaiser Deductible HMO",
-    "Kaiser Out-of-Area"
-  ],
-  "Medicare": [
-    "Medicare Advantage HMO",
-    "Medicare Advantage PPO",
-    "Medicare Supplement Plan G",
-    "Original Medicare"
+  "PEIA (State Employees)": [
+    "PEIA - Plan A (State Employees)",
+    "PEIA - Plan B (State Employees)",
+    "PEIA - Plan C (State Employees)",
   ],
   "Medicaid": [
-    "Medicaid Managed Care",
-    "Medicaid Fee-for-Service",
-    "Medicaid HMO"
+    "Aetna Better Health - Medicaid",
+    "Wellpoint - Medicaid",
+    "The Health Plan - Medicaid (Mountain Health Trust)",
+    "Highmark Health Options - Medicaid",
+    "WV Medicaid - Fee For Service (Green Card)",
+    "Mountain Health Promise (Foster/Specialized)",
   ],
-  "Other": [
-    "Custom Plan"
-  ]
+  "CHIP (Kids)": [
+    "WV CHIP - Gold/Blue (Kids)",
+  ],
+  "Marketplace (ACA)": [
+    "Highmark BCBS - Marketplace (ACA) - Gold",
+    "Highmark BCBS - Marketplace (ACA) - Silver",
+    "Highmark BCBS - Marketplace (ACA) - Bronze",
+    "Highmark BCBS - Marketplace (ACA) - HSA",
+    "CareSource - Marketplace (ACA) - Gold",
+    "CareSource - Marketplace (ACA) - Silver",
+    "CareSource - Marketplace (ACA) - Bronze",
+  ],
+  "Employer Plans": [
+    "Highmark BCBS - Employer Plan (Auth & Medical Necessity)",
+    "Highmark BCBS - Employer Plan (Billing & Payment)",
+    "UnitedHealthcare - Employer Plan (Job)",
+    "Cigna - Employer Plan (Job)",
+    "Aetna - Employer Plan (Job)",
+    "The Health Plan - Employer (Commercial)",
+    "The Health Plan - Individual (Off-Exchange)",
+    "Peak Health - Employee Plan (Commercial)",
+  ],
+  "Medicare": [
+    "Original Medicare (Red/White/Blue Card)",
+    "Humana - Medicare Advantage (Gold Plus)",
+    "Humana - PEIA (Retired Teachers)",
+    "Peak Health - Medicare Advantage (Standard)",
+    "UnitedHealthcare - Medicare Advantage (AARP)",
+    "Aetna - Medicare Advantage (Eagle/Premier)",
+    "Highmark - Medicare Advantage (Freedom Blue)",
+  ],
+  "Military": [
+    "Tricare East - Military/Vets",
+  ],
 };
 
 export default function LandingPage() {
