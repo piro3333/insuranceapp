@@ -27,14 +27,14 @@ interface Provider {
 const SAMPLE_PROVIDERS: Provider[] = [
   {
     id: '1',
-    name: 'Dr. Jyotsna Vincent',
+    name: 'Dr. Rebecca Morrison',
     credentials: 'MD',
     type: 'Primary Care Doctor',
     rating: 5.0,
     reviewCount: 39,
-    distance: '5 mi',
-    address: '15100 Los Gatos Blvd, Ste 4, Los Gatos, CA 95032',
-    insuranceAccepted: ['Aetna', 'BlueCross BlueShield', 'Cigna'],
+    distance: '3 mi',
+    address: '501 Morris St, Ste 200, Charleston, WV 25301',
+    insuranceAccepted: ['Highmark BCBS', 'PEIA', 'The Health Plan', 'Aetna Better Health'],
     badges: ['Accepting new patients', 'Highly recommended', 'Excellent wait time'],
     expertise: ['chronic diabetes'],
     acceptingNew: true,
@@ -47,14 +47,14 @@ const SAMPLE_PROVIDERS: Provider[] = [
   },
   {
     id: '2',
-    name: 'Dr. Pardeep Taunk',
+    name: 'Dr. James Harmon',
     credentials: 'MD',
     type: 'Primary Care Doctor',
     rating: 4.81,
     reviewCount: 58,
     distance: '5 mi',
-    address: '15100 Los Gatos Blvd, Ste 4, Los Gatos, CA 95032',
-    insuranceAccepted: ['Aetna', 'BlueCross BlueShield', 'Cigna'],
+    address: '3110 MacCorkle Ave SE, Ste 100, Charleston, WV 25304',
+    insuranceAccepted: ['Highmark BCBS', 'PEIA', 'CareSource', 'Humana Medicare'],
     badges: ['Accepting new patients', 'Highly recommended', 'Excellent wait time'],
     expertise: ['pneumonia and respiratory infections'],
     acceptingNew: true,
@@ -69,14 +69,14 @@ const SAMPLE_PROVIDERS: Provider[] = [
   },
   {
     id: '3',
-    name: 'Dr. Sarah Chen',
-    credentials: 'MD',
+    name: 'Dr. Patricia Wells',
+    credentials: 'DO',
     type: 'Primary Care Doctor',
     rating: 4.95,
     reviewCount: 127,
     distance: '7 mi',
-    address: '2350 Mission College Blvd, Santa Clara, CA 95054',
-    insuranceAccepted: ['Aetna', 'BlueCross BlueShield', 'Cigna', 'UnitedHealthcare'],
+    address: '1 Medical Center Dr, Huntington, WV 25701',
+    insuranceAccepted: ['Highmark BCBS', 'PEIA', 'UnitedHealthcare', 'The Health Plan'],
     badges: ['Accepting new patients', 'Top rated', 'Same day appointments'],
     expertise: ['preventive care', 'chronic disease management'],
     acceptingNew: true,
@@ -94,7 +94,7 @@ export default function ProvidersPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [providers, setProviders] = useState<Provider[]>(SAMPLE_PROVIDERS);
-  const [searchLocation, setSearchLocation] = useState('Charlotte, NC 28202');
+  const [searchLocation, setSearchLocation] = useState('Charleston, WV 25301');
 
   const condition = searchParams?.get('condition') || 'your needs';
   const chiefComplaint = searchParams?.get('chiefComplaint') || '';

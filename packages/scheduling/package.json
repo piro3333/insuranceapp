@@ -1,0 +1,19 @@
+{
+  "name": "@openscope/scheduling",
+  "version": "0.1.0",
+  "description": "Scheduling integration service for OpenScope",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@openscope/db": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
+

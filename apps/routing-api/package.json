@@ -1,0 +1,28 @@
+{
+  "name": "routing-api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "start": "func start",
+    "test": "echo \"No tests yet\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.0.0",
+    "@openscope/db": "workspace:*",
+    "@openscope/taxonomy": "workspace:*",
+    "drizzle-orm": "^0.44.7",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.30",
+    "@types/pg": "^8.15.6",
+    "typescript": "5.3.3"
+  }
+}
+
